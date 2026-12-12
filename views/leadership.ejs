@@ -6,65 +6,49 @@
 <body class="page-leadership">
   <%- include('partials/navbar') %>
 
-  <main class="page-main-container">
-    <div class="page-header-box">
-      <div class="breadcrumb-chip">🎓 Topluluk & Yönetim</div>
-      <h1 class="page-title"><%= leadership.roleTitle %></h1>
-      <p class="page-subtitle"><%= leadership.subtitle %></p>
-    </div>
-
-    <div class="leadership-hero-card glass-panel">
-      <div class="leadership-header-row">
-        <div class="leadership-title-block">
-          <h2><%= leadership.clubName %></h2>
-          <h3><%= leadership.roleTitle %></h3>
+  <main class="poster">
+    <header class="head head-teal">
+      <div class="wrap head-split">
+        <div>
+        <h1><%= leadership.roleTitle %></h1>
+        <p><%= leadership.subtitle %></p>
+        <div class="intro-buttons"><%- include('partials/socialButtons', { socials: { instagram: leadership.instagramUrl, linkedin: leadership.linkedinUrl }, mail: false }) %></div>
         </div>
-        <div class="club-social-buttons">
-          <% if (leadership.instagramUrl) { %>
-            <a href="<%= leadership.instagramUrl %>" target="_blank" class="social-icon-circle" title="Instagram">
-              <i class="bi bi-instagram"></i>
-            </a>
-          <% } %>
-          <% if (leadership.linkedinUrl) { %>
-            <a href="<%= leadership.linkedinUrl %>" target="_blank" class="social-icon-circle" title="LinkedIn">
-              <i class="bi bi-linkedin"></i>
-            </a>
-          <% } %>
-        </div>
+        <%- include('partials/headArt', { kind: 'club' }) %>
       </div>
+    </header>
 
-      <div class="leadership-description">
-        <% (leadership.descriptionParagraphs || []).forEach(p => { %>
-          <p><%- p %></p>
+    <% if (leadership.stats && leadership.stats.length) { %>
+      <section class="wrap section numbers">
+        <% leadership.stats.forEach(stat => { %>
+          <div><strong><%= stat.number %></strong><h3><%= stat.title %></h3><p><%= stat.description %></p></div>
         <% }); %>
+      </section>
+    <% } %>
+
+    <section class="band band-navy">
+      <div class="wrap story">
+        <h2>Ne yapıyoruz?</h2>
+        <div><% (leadership.descriptionParagraphs || []).forEach(p => { %><p class="big-text"><%- p %></p><% }); %></div>
       </div>
+    </section>
 
-      <!-- İstatistik Rozetleri -->
-      <% if (leadership.stats && leadership.stats.length > 0) { %>
-        <div class="leadership-stats-grid">
-          <% leadership.stats.forEach(stat => { %>
-            <div class="stat-big-box <%= stat.isHighlighted ? 'highlight-stat' : '' %>">
-              <div class="stat-big-icon"><%= stat.icon || '📌' %></div>
-              <div class="stat-big-number"><%= stat.number %></div>
-              <div class="stat-big-title"><%= stat.title %></div>
-              <p><%= stat.description %></p>
-            </div>
-          <% }); %>
-        </div>
-      <% } %>
+    <section class="wrap section">
+      <h2>Takım alanları</h2>
+      <ul class="team-list">
+        <li>Robotaksi</li><li>İnsansız Kara Aracı</li><li>İnsansız Hava Aracı</li><li>FPV Drone</li><li>Robolig</li><li>Maden Teknolojileri</li>
+      </ul>
+    </section>
 
-      <!-- Temel Sütunlar -->
-      <% if (leadership.pillars && leadership.pillars.length > 0) { %>
-        <div class="leadership-pillars-grid">
+    <% if (leadership.pillars && leadership.pillars.length) { %>
+      <section class="band band-coral">
+        <div class="wrap duo">
           <% leadership.pillars.forEach(pillar => { %>
-            <div class="pillar-card">
-              <h4><%= pillar.title %></h4>
-              <p><%= pillar.description %></p>
-            </div>
+            <div><h2><%= pillar.title %></h2><p><%= pillar.description %></p></div>
           <% }); %>
         </div>
-      <% } %>
-    </div>
+      </section>
+    <% } %>
   </main>
 
   <%- include('partials/footer') %>

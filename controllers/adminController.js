@@ -129,22 +129,6 @@ exports.updateProfile = async (req, res) => {
     const siteData = await dataService.getSiteData();
     const body = req.body;
 
-    const highlights = [];
-    if (body.highlight_title && Array.isArray(body.highlight_title)) {
-      for (let i = 0; i < body.highlight_title.length; i++) {
-        if (body.highlight_title[i]) {
-          highlights.push({
-            icon: body.highlight_icon[i] || "📌",
-            badge: body.highlight_badge[i] || "",
-            title: body.highlight_title[i] || "",
-            description: body.highlight_desc[i] || "",
-            linkText: body.highlight_linktext[i] || "İncele",
-            linkUrl: body.highlight_linkurl[i] || "#",
-          });
-        }
-      }
-    }
-
     const newProfile = {
       ...siteData.profile,
       name: body.name || siteData.profile.name,
@@ -163,7 +147,6 @@ exports.updateProfile = async (req, res) => {
         discord: body.discord || "",
         telegram: body.telegram || "",
       },
-      highlights: highlights.length > 0 ? highlights : siteData.profile.highlights,
     };
 
     await dataService.updateSection("profile", newProfile);
@@ -194,7 +177,6 @@ exports.updateAbout = async (req, res) => {
       for (let i = 0; i < body.focus_title.length; i++) {
         if (body.focus_title[i]) {
           focusPoints.push({
-            icon: body.focus_icon[i] || "🎯",
             title: body.focus_title[i] || "",
             description: body.focus_desc[i] || "",
           });
@@ -403,7 +385,6 @@ exports.updateLeadership = async (req, res) => {
         if (body.stat_title[i] || body.stat_number[i]) {
           stats.push({
             id: `stat-${i + 1}`,
-            icon: body.stat_icon[i] || "📌",
             number: body.stat_number[i] || "",
             title: body.stat_title[i] || "",
             description: body.stat_desc[i] || "",

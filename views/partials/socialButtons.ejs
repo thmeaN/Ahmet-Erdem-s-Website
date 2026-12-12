@@ -1,0 +1,6 @@
+<% const s = socials || {}; %>
+<% if (typeof mail !== 'undefined' && mail) { %><a class="pill pill-main" href="/iletisim"><i class="bi bi-envelope-fill"></i> Bana yaz</a><% } %>
+<% if (s.linkedin) { %><a class="pill" href="<%= s.linkedin %>" target="_blank" rel="noopener"><i class="bi bi-linkedin brand-linkedin"></i> LinkedIn</a><% } %>
+<% if (s.github) { %><a class="pill" href="<%= s.github %>" target="_blank" rel="noopener"><i class="bi bi-github brand-github"></i> GitHub</a><% } %>
+<% if (s.instagram) { %><a class="pill" href="<%= s.instagram %>" target="_blank" rel="noopener"><i class="bi bi-instagram brand-instagram"></i> Instagram</a><% } %>
+<% if (s.kaggle) { %><a class="pill" href="<%= s.kaggle %>" target="_blank" rel="noopener"><img src="/Pictures/kaggle%20logo.png" alt="" /> Kaggle</a><% } %>

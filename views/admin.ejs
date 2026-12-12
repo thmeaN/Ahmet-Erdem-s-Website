@@ -571,43 +571,6 @@
             </div>
           </div>
 
-          <h4 class="mt-4 mb-3 border-bottom border-secondary pb-2">📌 Ana Sayfa Öne Çıkan Bento Kartları</h4>
-          <div class="row g-3">
-            <% (siteData.profile.highlights || []).forEach((card, i) => { %>
-              <div class="col-md-4">
-                <div class="p-3 border border-secondary rounded bg-dark">
-                  <h6 class="text-info mb-2">Kart #<%= i + 1 %></h6>
-                  <div class="mb-2">
-                    <label class="form-label">İkon (Emoji)</label>
-                    <input type="text" name="highlight_icon[]" class="form-control" value="<%= card.icon %>" />
-                  </div>
-                  <div class="mb-2">
-                    <label class="form-label">Rozet (Opsiyonel)</label>
-                    <input type="text" name="highlight_badge[]" class="form-control" value="<%= card.badge %>" />
-                  </div>
-                  <div class="mb-2">
-                    <label class="form-label">Başlık</label>
-                    <input type="text" name="highlight_title[]" class="form-control" value="<%= card.title %>" />
-                  </div>
-                  <div class="mb-2">
-                    <label class="form-label">Açıklama</label>
-                    <textarea name="highlight_desc[]" class="form-control" rows="2"><%= card.description %></textarea>
-                  </div>
-                  <div class="row g-2">
-                    <div class="col-6">
-                      <label class="form-label">Link Metni</label>
-                      <input type="text" name="highlight_linktext[]" class="form-control" value="<%= card.linkText %>" />
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label">Link URL</label>
-                      <input type="text" name="highlight_linkurl[]" class="form-control" value="<%= card.linkUrl %>" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            <% }); %>
-          </div>
-
           <div class="mt-4 text-end">
             <button type="submit" class="btn-save-primary">
               <i class="bi bi-check2-circle"></i> Değişiklikleri Kaydet
@@ -659,11 +622,7 @@
               <div class="col-md-6">
                 <div class="p-3 border border-secondary rounded bg-dark">
                   <div class="row g-2 mb-2">
-                    <div class="col-3">
-                      <label class="form-label">İkon</label>
-                      <input type="text" name="focus_icon[]" class="form-control" value="<%= fp.icon %>" />
-                    </div>
-                    <div class="col-9">
+                    <div class="col-12">
                       <label class="form-label">Başlık</label>
                       <input type="text" name="focus_title[]" class="form-control" value="<%= fp.title %>" />
                     </div>
@@ -1062,11 +1021,7 @@
               <div class="col-md-4">
                 <div class="p-3 border border-secondary rounded bg-dark">
                   <div class="row g-2 mb-2">
-                    <div class="col-3">
-                      <label class="form-label">İkon</label>
-                      <input type="text" name="stat_icon[]" class="form-control" value="<%= stat.icon %>" />
-                    </div>
-                    <div class="col-9">
+                    <div class="col-12">
                       <label class="form-label">Sayı / Değer</label>
                       <input type="text" name="stat_number[]" class="form-control" value="<%= stat.number %>" />
                     </div>

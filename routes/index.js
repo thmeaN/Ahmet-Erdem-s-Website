@@ -3,7 +3,6 @@ const router = express.Router();
 
 const homeController = require("../controllers/homeController");
 const aboutController = require("../controllers/aboutController");
-const certificatesController = require("../controllers/certificatesController");
 const leadershipController = require("../controllers/leadershipController");
 const projectsController = require("../controllers/projectsController");
 const contactController = require("../controllers/contactController");
@@ -21,9 +20,11 @@ const requireAdmin = (req, res, next) => {
 // Sayfa Rotaları
 router.get("/", homeController.getHomePage);
 router.get("/hakkimda", aboutController.getAboutPage);
-router.get("/sertifikalar", certificatesController.getCertificatesPage);
+// Sertifikalar artık Hakkımda sayfasının içinde
+router.get("/sertifikalar", (req, res) => res.redirect(301, "/hakkimda#sertifikalar"));
 router.get("/liderlik", leadershipController.getLeadershipPage);
 router.get("/projelerim", projectsController.getProjectsPage);
+router.get("/projelerim/:id", projectsController.getProjectDetail);
 
 // İletişim Rotaları
 router.get("/iletisim", contactController.getContactPage);

@@ -13,3 +13,22 @@ exports.getProjectsPage = async (req, res) => {
     res.status(500).send("Sayfa yüklenirken hata oluştu.");
   }
 };
+
+exports.getProjectDetail = async (req, res) => {
+  try {
+    const siteData = await dataService.getSiteData();
+    const all = siteData.projects || [];
+    const index = all.findIndex((p) => p.id === req.params.id);
+    const project = all[index];
+    if (!project) return res.status(404).send("Sayfa bulunamadı - 404");
+    res.render("project", {
+      pageTitle: `${project.name} | ${siteData.profile.name}`,
+      activePage: "projects",
+      project,
+      next: all.length > 1 ? all[(index + 1) % all.length] : null,
+    });
+  } catch (error) {
+    console.error("Project detail error:", error);
+    res.status(500).send("Sayfa yüklenirken hata oluştu.");
+  }
+};

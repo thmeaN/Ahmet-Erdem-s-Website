@@ -2,6 +2,7 @@ const path = require("path");
 const fs = require("fs/promises");
 const { randomUUID } = require("crypto");
 const nodemailer = require("nodemailer");
+const dataService = require("../services/dataService");
 
 const CONTACTS_PATH = path.join(__dirname, "..", "data", "contacts.jsonl");
 
@@ -39,11 +40,18 @@ const escapeHtml = (str) => {
     .replace(/'/g, "&#039;");
 };
 
-exports.getContactPage = (req, res) => {
-  res.render("contact", {
-    pageTitle: "İletişim | Ahmet Erdem Öztürk",
-    activePage: "contact",
-  });
+exports.getContactPage = async (req, res) => {
+  try {
+    const { profile } = await dataService.getSiteData();
+    res.render("contact", {
+      pageTitle: `İletişim | ${profile.name}`,
+      activePage: "contact",
+      profile,
+    });
+  } catch (error) {
+    console.error("Contact page error:", error);
+    res.status(500).send("Sayfa yüklenirken hata oluştu.");
+  }
 };
 
 exports.submitContactForm = async (req, res) => {

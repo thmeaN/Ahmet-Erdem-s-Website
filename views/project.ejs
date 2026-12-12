@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="page-project">
+  <%- include('partials/navbar') %>
+
+  <main class="poster">
+    <header class="head project-head" data-project="<%= project.id %>">
+      <div class="wrap head-split">
+        <div>
+          <a href="/projelerim" class="back-link"><i class="bi bi-arrow-left"></i> Tüm projeler</a>
+          <p class="chapter-meta"><%= [project.status, project.featuredBadge].filter(Boolean).join(' · ') %></p>
+          <h1><%= project.name %></h1>
+          <p class="head-lead"><%= project.tagline %></p>
+          <div class="intro-buttons">
+            <% if (project.githubUrl) { %><a class="pill" href="<%= project.githubUrl %>" target="_blank" rel="noopener"><i class="bi bi-github brand-github"></i> Kaynak kodu</a><% } %>
+            <% if (project.liveUrl) { %><a class="pill" href="<%= project.liveUrl %>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Canlı incele</a><% } %>
+          </div>
+        </div>
+        <%- include('partials/projectVisual', { project }) %>
+      </div>
+    </header>
+
+    <div class="wrap section detail-split">
+      <article>
+        <% if (project.problemSolution) { %>
+          <h2>Ne yapıyor?</h2>
+          <p class="big-text"><%= project.problemSolution %></p>
+        <% } %>
+        <% if (project.flow && project.flow.length) { %>
+          <h2><%= project.status ? 'Nasıl çalışacak?' : 'Nasıl çalışıyor?' %></h2>
+          <ol class="steps">
+            <% project.flow.forEach(step => { %><li><%= step %></li><% }); %>
+          </ol>
+        <% } %>
+      </article>
+      <aside>
+        <% if (project.role || project.roleDescription) { %>
+          <h3>Rolüm</h3>
+          <p><b><%= project.role || 'Geliştirici' %></b></p>
+          <p><%= project.roleDescription %></p>
+        <% } %>
+        <% if (project.techStack && project.techStack.length) { %>
+          <h3><%= project.status ? 'Planlanan teknolojiler' : 'Kullanılan teknolojiler' %></h3>
+          <ul class="plain-list">
+            <% project.techStack.forEach(t => { %><li><%= t %></li><% }); %>
+          </ul>
+        <% } %>
+      </aside>
+    </div>
+
+    <% if (next) { %>
+      <a class="next-project" data-project="<%= next.id %>" href="/projelerim/<%= encodeURIComponent(next.id) %>">
+        <span class="wrap"><span>Sıradaki proje</span><strong><%= next.name %> <i class="bi bi-arrow-right"></i></strong></span>
+      </a>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

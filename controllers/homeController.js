@@ -7,6 +7,8 @@ exports.getHomePage = async (req, res) => {
       pageTitle: `${siteData.profile.name} | Portfolyo`,
       activePage: "home",
       profile: siteData.profile,
+      projects: siteData.projects || [],
+      about: siteData.about,
     });
   } catch (error) {
     console.error("Home page error:", error);

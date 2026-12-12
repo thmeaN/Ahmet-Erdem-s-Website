@@ -15,6 +15,9 @@ app.set("views", __dirname + "/views");
 app.use(express.static("public"));
 
 // Form ve JSON isteklerini okuyabilmek icin
+// Admin formlarındaki "alan[]" isimleri yalnızca extended modda diziye çevrilir
+// (tek öğe olsa bile). Diğer formlar basit ayrıştırıcıda kalır.
+app.use("/admin", express.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 

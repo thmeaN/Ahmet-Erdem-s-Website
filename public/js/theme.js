@@ -3,6 +3,14 @@
  * Persists user preference in localStorage
  */
 document.addEventListener("DOMContentLoaded", function () {
+  const navBtn = document.getElementById("navToggleBtn");
+  const navLinks = document.getElementById("navLinks");
+  if (navBtn && navLinks) {
+    navBtn.addEventListener("click", function () {
+      navBtn.setAttribute("aria-expanded", navLinks.classList.toggle("open"));
+    });
+  }
+
   const toggleBtn = document.getElementById("themeToggleBtn");
   if (!toggleBtn) return;
 

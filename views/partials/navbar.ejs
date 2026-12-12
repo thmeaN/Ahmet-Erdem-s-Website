@@ -5,17 +5,19 @@
       <span>Erdem</span>
     </a>
     <div class="nav-right-group">
-      <div class="nav-links-list">
+      <div class="nav-links-list" id="navLinks">
         <a href="/" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>">Giriş</a>
         <a href="/hakkimda" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'active' : '' %>">Hakkımda</a>
-        <a href="/sertifikalar" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'certificates' ? 'active' : '' %>">Sertifikalar</a>
-        <a href="/liderlik" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'leadership' ? 'active' : '' %>">Liderlik</a>
         <a href="/projelerim" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'projects' ? 'active' : '' %>">Projelerim</a>
+        <a href="/liderlik" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'leadership' ? 'active' : '' %>">Liderlik</a>
         <a href="/iletisim" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'contact' ? 'active' : '' %>">İletişim</a>
       </div>
       <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Koyu / Açık Temayı Değiştir" title="Temayı Değiştir">
         <i class="bi bi-moon-stars-fill theme-icon-moon"></i>
         <i class="bi bi-sun-fill theme-icon-sun"></i>
+      </button>
+      <button id="navToggleBtn" class="theme-toggle-btn nav-toggle-btn" type="button" aria-label="Menü" aria-controls="navLinks" aria-expanded="false">
+        <i class="bi bi-list"></i>
       </button>
     </div>
   </div>

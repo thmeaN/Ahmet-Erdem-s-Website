@@ -8,6 +8,7 @@ exports.getAboutPage = async (req, res) => {
       activePage: "about",
       about: siteData.about,
       profile: siteData.profile,
+      certificates: siteData.certificates || [],
     });
   } catch (error) {
     console.error("About page error:", error);
