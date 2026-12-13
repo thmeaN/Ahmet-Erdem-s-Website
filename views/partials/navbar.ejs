@@ -9,6 +9,7 @@
         <% (site.nav || []).forEach((item, i) => { const on = item.url === '/' ? currentPath === '/' : currentPath === item.url || currentPath.startsWith(item.url + '/'); %>
           <a href="<%= item.url %>" class="nav-link-item <%= on ? 'active' : '' %>" <%- it('site.nav.' + i) %>><%= item.label %></a>
         <% }); %>
+        <%- plus('site.nav', 'Menü öğesi') %>
       </div>
       <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Koyu / Açık Temayı Değiştir" title="Temayı Değiştir">
         <i class="bi bi-moon-stars-fill theme-icon-moon"></i>

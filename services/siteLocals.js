@@ -15,7 +15,10 @@ module.exports = async (req, res, next) => {
     const editing = Boolean(store.getStore());
     // Düzenleme işaretleri yalnız önizlemede sayfaya yazılır
     const attr = (name) => (value) => (editing ? `data-${name}="${value}"` : "");
-    Object.assign(res.locals, { editing, ed: attr("edit"), it: attr("item"), site, profile, paint, onColor, currentPath: req.path });
+    // Liste boş olsa da düzenleyicide görünen "+ Ekle" düğmesi
+    const plus = (path, label, preset = "") =>
+      editing ? `<button type="button" class="ve-plus" data-add="${path}" data-preset="${preset}">+ ${label}</button>` : "";
+    Object.assign(res.locals, { plus, editing, ed: attr("edit"), it: attr("item"), site, profile, paint, onColor, currentPath: req.path });
     next();
   } catch (error) {
     next(error);

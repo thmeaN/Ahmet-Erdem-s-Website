@@ -18,38 +18,41 @@
       </div>
     </header>
 
-    <% if (leadership.stats && leadership.stats.length) { %>
+    <% if (editing || (leadership.stats || []).length) { %>
       <section class="wrap section numbers">
-        <% leadership.stats.forEach((stat, i) => { %>
+        <% (leadership.stats || []).forEach((stat, i) => { %>
           <div <%- it('leadership.stats.' + i) %>><strong><%= stat.number %></strong><h3><%= stat.title %></h3><p><%= stat.description %></p></div>
         <% }); %>
+        <%- plus('leadership.stats', 'Rakam') %>
       </section>
     <% } %>
 
-    <% if ((leadership.descriptionParagraphs || []).length) { %>
+    <% if (editing || (leadership.descriptionParagraphs || []).length) { %>
       <section class="band" style="<%= paint(site.colors.header) %>" <%- ed('site.colors.header') %>>
         <div class="wrap story">
           <h2 <%- ed('leadership.aboutTitle') %>><%= leadership.aboutTitle %></h2>
-          <div><% leadership.descriptionParagraphs.forEach((p, i) => { %><p class="big-text" <%- it('leadership.descriptionParagraphs.' + i) %>><%- p %></p><% }); %></div>
+          <div><% (leadership.descriptionParagraphs || []).forEach((p, i) => { %><p class="big-text" <%- it('leadership.descriptionParagraphs.' + i) %>><%- p %></p><% }); %><%- plus('leadership.descriptionParagraphs', 'Paragraf') %></div>
         </div>
       </section>
     <% } %>
 
-    <% if ((leadership.teams || []).length) { %>
+    <% if (editing || (leadership.teams || []).length) { %>
       <section class="wrap section">
         <h2 <%- ed('leadership.teamsTitle') %>><%= leadership.teamsTitle %></h2>
         <ul class="team-list">
-          <% leadership.teams.forEach((team, i) => { %><li <%- it('leadership.teams.' + i) %>><%= team %></li><% }); %>
+          <% (leadership.teams || []).forEach((team, i) => { %><li <%- it('leadership.teams.' + i) %>><%= team %></li><% }); %>
+          <% if (editing) { %><li><%- plus('leadership.teams', 'Takım') %></li><% } %>
         </ul>
       </section>
     <% } %>
 
-    <% if (leadership.pillars && leadership.pillars.length) { %>
+    <% if (editing || (leadership.pillars || []).length) { %>
       <section class="band" style="<%= paint(site.colors.band) %>" <%- ed('site.colors.band') %>>
         <div class="wrap duo">
-          <% leadership.pillars.forEach((pillar, i) => { %>
+          <% (leadership.pillars || []).forEach((pillar, i) => { %>
             <div <%- it('leadership.pillars.' + i) %>><h2><%= pillar.title %></h2><p><%= pillar.description %></p></div>
           <% }); %>
+          <%- plus('leadership.pillars', 'Vurgulu kutu') %>
         </div>
       </section>
     <% } %>

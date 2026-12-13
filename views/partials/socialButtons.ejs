@@ -1,2 +1,3 @@
 <% if (typeof mail !== 'undefined' && mail && site.home.contactButton) { %><a class="pill pill-main" href="/iletisim" <%- ed('site.home.contactButton') %>><i class="bi bi-envelope-fill"></i> <%= site.home.contactButton %></a><% } %>
 <% (list || []).map((s, i) => [s, i]).filter(([s]) => s.show && s.url).forEach(([s, i]) => { %><a class="pill" href="<%= s.url %>" target="_blank" rel="noopener" <%- it(base + '.' + i) %>><% if (s.image) { %><img src="<%= s.image %>" alt="" /><% } else if (s.icon) { %><i class="bi bi-<%= s.icon %>" style="color:<%= s.color %>"></i><% } %> <%= s.label %></a><% }); %>
+<%- plus(base, 'Sosyal medya butonu') %>

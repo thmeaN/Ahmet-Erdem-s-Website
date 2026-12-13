@@ -25,6 +25,7 @@
               <p><%= (cat.tags || []).join(', ') %></p>
             </div>
           <% }); %>
+          <%- plus('about.skillCategories', 'Yetenek grubu') %>
           <% if (site.home.certificatesLink && certificates.length) { %><a href="/hakkimda#sertifikalar" <%- ed('site.home.certificatesLink') %>><%= site.home.certificatesLink %> <i class="bi bi-arrow-right"></i></a><% } %>
         </div>
         </div>
@@ -59,6 +60,7 @@
       </section>
     <% }); %>
 
+    <%- plus('projects', 'Proje') %>
   </main>
 
   <%- include('partials/footer') %>

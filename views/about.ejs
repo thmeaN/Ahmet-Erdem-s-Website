@@ -21,20 +21,22 @@
       <h2 <%- ed('about.bioTitle') %>><%= about.bioTitle %></h2>
       <div>
         <% (about.bioParagraphs || []).forEach((p, i) => { %><p class="big-text" <%- it('about.bioParagraphs.' + i) %>><%- p %></p><% }); %>
+        <%- plus('about.bioParagraphs', 'Paragraf') %>
       </div>
     </section>
 
-    <% if (about.focusPoints && about.focusPoints.length) { %>
+    <% if (editing || (about.focusPoints || []).length) { %>
       <section class="band" style="<%= paint(site.colors.band) %>" <%- ed('site.colors.band') %>>
         <div class="wrap duo">
-          <% about.focusPoints.forEach((fp, i) => { %>
+          <% (about.focusPoints || []).forEach((fp, i) => { %>
             <div <%- it('about.focusPoints.' + i) %>><h2><%= fp.title %></h2><p><%= fp.description %></p></div>
           <% }); %>
+          <%- plus('about.focusPoints', 'Vurgulu kutu') %>
         </div>
       </section>
     <% } %>
 
-    <% if ((about.skillCategories || []).length) { %>
+    <% if (editing || (about.skillCategories || []).length) { %>
     <section class="wrap section">
       <h2 <%- ed('about.skillsTitle') %>><%= about.skillsTitle %></h2>
       <% (about.skillCategories || []).forEach((cat, i) => { %>
@@ -45,10 +47,11 @@
           </ul>
         </div>
       <% }); %>
+      <%- plus('about.skillCategories', 'Yetenek grubu') %>
     </section>
     <% } %>
 
-    <% if (certificates.length) { %>
+    <% if (editing || certificates.length) { %>
       <section class="band" id="sertifikalar" style="<%= paint(site.colors.soft) %>" <%- ed('site.colors.soft') %>>
         <div class="wrap">
           <h2 <%- ed('about.certificatesTitle') %>><%= about.certificatesTitle %></h2>
@@ -65,6 +68,7 @@
               </article>
             <% }); %>
           </div>
+          <%- plus('certificates', 'Sertifika') %>
         </div>
       </section>
     <% } %>

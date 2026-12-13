@@ -7,6 +7,7 @@
       <% (profile.socials || []).map((s, i) => [s, i]).filter(([s]) => s.footer && s.show && s.url).forEach(([s, i]) => { %>
         <a href="<%= s.url %>" target="_blank" rel="noopener" title="<%= s.label %>" <%- it('profile.socials.' + i) %>><i class="bi bi-<%= s.icon || 'link-45deg' %>"></i></a>
       <% }); %>
+      <%- plus('profile.socials', 'Alt bilgiye simge', 'footer') %>
     </div>
   </div>
 </footer>

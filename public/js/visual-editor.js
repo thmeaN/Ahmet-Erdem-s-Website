@@ -135,7 +135,8 @@
         .ve-tools[hidden], .ve-add[hidden] { display: none; }
         .ve-tools button, .ve-add button { border: 0; cursor: pointer; background: #111827; color: #fff; padding: 5px 10px; border-radius: 6px; }
         .ve-add button { background: #ffb703; color: #111827; }
-        .intro-photo::before { pointer-events: none; }`,
+        .intro-photo::before { pointer-events: none; }
+        .ve-plus { position: relative; z-index: 5; align-self: center; justify-self: start; width: max-content; margin: 6px 4px; padding: 5px 11px; border: 2px dashed #111827; border-radius: 6px; background: #ffb703; color: #111827; font: 600 13px system-ui; cursor: pointer; text-transform: none; }`,
     }));
     const button = (text, title, action) => {
       const b = Object.assign(doc.createElement("button"), { type: "button", textContent: text, title });
@@ -173,6 +174,8 @@
       if (e.target.closest(".ve-tools, .ve-add")) return;
       e.preventDefault();
       e.stopPropagation();
+      const plus = e.target.closest("[data-add]");
+      if (plus) return add(plus.dataset.add, undefined, plus.dataset.preset);
       const node = e.target.closest("[data-item], [data-edit]");
       if (node) select(node.dataset.item || node.dataset.edit);
       else overview();
@@ -196,18 +199,23 @@
   function remove() {
     const { field } = resolve(`${hovered.path}.0`);
     const list = get(hovered.path);
-    if (!window.confirm(`"${itemName(field, list[hovered.index])}" silinsin mi? (Kaydet'e basınca kalıcı olur)`)) return;
+    const note = field.path === "profile.socials"
+      ? "\n\nBu buton bütün sayfalardan silinir. Yalnız alt bilgiden kaldırmak istersen butona tıklayıp 'Alt bilgide de göster' kutusunu kapat."
+      : "";
+    if (!window.confirm(`"${itemName(field, list[hovered.index])}" silinsin mi? (Kaydet'e basınca kalıcı olur)${note}`)) return;
     list.splice(hovered.index, 1);
     hideTools();
     overview();
     changed();
   }
 
-  function add(path, index) {
+  function add(path, index, preset) {
     const field = fields.find((f) => f.path === path);
     const list = get(path) || [];
     const at = index ?? list.length;
-    list.splice(at, 0, newItem(field));
+    const item = newItem(field);
+    if (preset) item[preset] = true; // ör. alt bilgiden eklenen buton alt bilgide de görünsün
+    list.splice(at, 0, item);
     set(path, list);
     hideTools();
     select(`${path}.${at}`);
