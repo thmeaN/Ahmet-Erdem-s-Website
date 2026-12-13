@@ -20,7 +20,7 @@
         "url": "/projelerim"
       },
       {
-        "label": "Liderlik",
+        "label": "ATAK",
         "url": "/liderlik"
       },
       {
@@ -88,9 +88,9 @@
   "profile": {
     "name": "Ahmet Erdem Öztürk",
     "statusBadge": "Bilgisayar Mühendisliği",
-    "location": "Eskişehir",
+    "location": "İstanbul",
     "avatar": "/Pictures/fotograf.jpg",
-    "bioLead": "Yapay zeka ve otonom sistemlerle uğraşıyorum, yazdığım şeyin gerçek hayatta bir işe yaramasını önemsiyorum. <b>ATAK kulübünün kurucu başkanıyım</b>; arkadaşlarımla TEKNOFEST takımları kuruyoruz.",
+    "bioLead": "Yapay zeka ve otonom sistemlerle uğraşıyorum, yaptığım şeylerin gerçek hayatta bir işe yaramasını önemsiyorum. <b>ATAK kulübünün kurucu başkanıyım</b>; arkadaşlarımla TEKNOFEST takımları kuruyoruz.",
     "socials": [
       {
         "label": "LinkedIn",
@@ -147,7 +147,7 @@
       },
       {
         "title": "Nasıl çalışırım",
-        "description": "Açık konuşurum, bildiğimi ekiple paylaşırım, kodu okunur yazmaya çalışırım."
+        "description": "Durmadan, istikrarla en önemlisi de azimle hedeflediğim amaçlar uğruna çalışırım."
       }
     ],
     "skillsTitle": "Kullandıklarım",
@@ -177,6 +177,7 @@
           "Node.js",
           "Express",
           "SQL",
+          "SAP/ABAP",
           "HTML5 & CSS3",
           "Git & GitHub",
           "Notion"
@@ -194,7 +195,7 @@
       "tagline": "TEKNOFEST 2027 hedefli, sıfırdan elektrikli otonom araç",
       "status": "Geliştiriliyor",
       "featuredBadge": "TEKNOFEST 2027",
-      "problemSolution": "ATAK Robotaksi takımı olarak Robotaksi-Binek Otonom Araç Yarışması Özgün Araç kategorisi için sıfırdan elektrikli bir araç hazırlıyoruz. Projenin kaptanlığını ben yürütüyorum.",
+      "problemSolution": "ATAK Robotaksi takımı olarak Robotaksi-Binek Otonom Araç Yarışması Özgün Araç kategorisi için sıfırdan elektrikli ve tam otonom bir araç hazırlıyoruz. Projenin kaptanlığını ben yürütüyorum.",
       "role": "Takım Kaptanı & Yazılım Geliştirici",
       "roleDescription": "Takım koordinasyonunu yürütüyor, yazılım tarafında çalışıyorum.",
       "techStack": [
@@ -221,12 +222,13 @@
       "tagline": "Mühendislik Fakültesi için yapay zeka destekli rehber robot",
       "status": "Geliştiriliyor",
       "featuredBadge": "ÜNİDES",
-      "problemSolution": "BŞEÜ Mühendislik Fakültesi için yaklaşık 140 cm boyunda bir rehber robot geliştiriyoruz. Fakülte, bölüm, duyuru ve konum sorularını yerel bir dil modeli ve bilgi bankasıyla (RAG) yanıtlaması, fakülte içinde refakat etmesi hedefleniyor. Projenin fikir aşamasından sonlanma aşamasına kadar liderliğini yaptım.",
+      "problemSolution": "BŞEÜ Mühendislik Fakültesi için yaklaşık 140 cm boyunda bir rehber robot geliştiriyoruz. Fakülte, bölüm, duyuru ve konum sorularını yerel bir dil modeli ve bilgi bankasıyla (RAG) yanıtlaması, fakülte içinde refakat etmesi hedefleniyor. Projenin fikir aşamasından sonlanma aşamasına kadar liderliğini yapıyorum.",
       "role": "Proje Yöneticisi & Yapay Zeka Sorumlusu",
       "roleDescription": "Geliştirme sürecini yönetiyor, yapay zeka bileşenlerinden sorumluyum.",
       "techStack": [
         "Raspberry Pi 5",
         "Yerel LLM",
+        "API LLM Entegrasyonu",
         "RAG",
         "Vektör Veritabanı"
       ],
@@ -246,9 +248,9 @@
       "id": "proj-snapframe-2024",
       "name": "Snapframe",
       "tagline": "Türkçe söylediğini bilgisayarda yapan asistan",
-      "status": "",
+      "status": "Rafa Kaldırıldı",
       "featuredBadge": "TEKNOFEST 2026",
-      "problemSolution": "TEKNOFEST için geliştirdik. Türkçe komutu JSON aksiyonlarına çeviriyor ve bilgisayarı buna göre kullanıyor. Özellikle engelli bireylerin bilgisayar kullanmasını kolaylaştırmak istedik.",
+      "problemSolution": "TEKNOFEST için geliştirdik. Türkçe komutu JSON aksiyonlarına çeviriyor ve bilgisayarı buna göre kullanıyor. Özellikle engelli bireylerin bilgisayar kullanmasını kolaylaştırmak istedik. Proje fikrinden oluşmasına kadarki sürecin kaptanlığını ve geliştiriciliğini yaptım.",
       "role": "Proje Kaptanı & Yazılım Geliştirici",
       "roleDescription": "Takımı koordine ettim; asistanın mimarisini, dil işleme kısmını ve arayüzü geliştirdim.",
       "techStack": [
@@ -286,7 +288,12 @@
         "Riverpod",
         "SQLite"
       ],
-      "flow": [],
+      "flow": [
+        "Süre Seç",
+        "Odaklanmaya Başla",
+        "Ödülünü Al",
+        "Gelişimini Takip Et"
+      ],
       "githubUrl": "",
       "liveUrl": "",
       "color": "#0e6478",
@@ -295,6 +302,22 @@
     }
   ],
   "certificates": [
+    {
+      "id": "cert-embeddings-ibm",
+      "title": "Build Smarter AI with Embeddings",
+      "issuer": "IBM SkillsBuild",
+      "description": "Vektör gömmelerinin (vector embeddings) yapay zekâdaki rolü, metin ve görsel gömmelerin üretilmesi, uygun modellerin seçimi ve optimizasyon teknikleri ile Google Colab üzerinde gömme tabanlı arama sistemleri geliştirme yetkinliklerini kapsayan eğitim.",
+      "imageUrl": "/Pictures/sertifika4.png",
+      "verifyUrl": ""
+    },
+    {
+      "id": "cert-agentic-ai-ibm",
+      "title": "Make Agentic AI Work for You",
+      "issuer": "IBM SkillsBuild",
+      "description": "Yapay zekâ ajanları (AI agents), bilgi getirimiyle desteklenen üretim (RAG) ve çoklu ajan sistemleri (multi-agent systems) kavramlarını; insan kaynakları sanal asistanını RAG ile geliştirme ve satın alma süreçlerini otomatikleştirme gibi simülasyon tabanlı senaryolarla ele alan eğitim.",
+      "imageUrl": "/Pictures/sertifika5.png",
+      "verifyUrl": ""
+    },
     {
       "id": "cert-cybersecurity-ibm",
       "title": "Cybersecurity Fundamentals",
@@ -318,27 +341,11 @@
       "description": "Yapay zeka (AI), bulut bilişim (Cloud Computing), blokzincir ve nesnelerin interneti (IoT) gibi yükselen teknolojilerin mimarisi ve iş dünyasındaki pratik kullanım senaryoları.",
       "imageUrl": "/Pictures/sertifika3.jpg",
       "verifyUrl": "https://www.credly.com/badges/49b500e7-6953-4796-9da1-30efd4553194/public_url"
-    },
-    {
-      "id": "cert-embeddings-ibm",
-      "title": "Build Smarter AI with Embeddings",
-      "issuer": "IBM SkillsBuild",
-      "description": "Vektör gömmelerinin (vector embeddings) yapay zekâdaki rolü, metin ve görsel gömmelerin üretilmesi, uygun modellerin seçimi ve optimizasyon teknikleri ile Google Colab üzerinde gömme tabanlı arama sistemleri geliştirme yetkinliklerini kapsayan eğitim.",
-      "imageUrl": "/Pictures/sertifika4.png",
-      "verifyUrl": ""
-    },
-    {
-      "id": "cert-agentic-ai-ibm",
-      "title": "Make Agentic AI Work for You",
-      "issuer": "IBM SkillsBuild",
-      "description": "Yapay zekâ ajanları (AI agents), bilgi getirimiyle desteklenen üretim (RAG) ve çoklu ajan sistemleri (multi-agent systems) kavramlarını; insan kaynakları sanal asistanını RAG ile geliştirme ve satın alma süreçlerini otomatikleştirme gibi simülasyon tabanlı senaryolarla ele alan eğitim.",
-      "imageUrl": "/Pictures/sertifika5.png",
-      "verifyUrl": ""
     }
   ],
   "leadership": {
-    "roleTitle": "ATAK Kulübü",
-    "subtitle": "Akılcı Teknoloji ve Araştırma Kulübü",
+    "roleTitle": "Akılcı Teknoloji ve Araştırma Kulübü",
+    "subtitle": "ATAK - Kurucu Başkanı",
     "art": "club",
     "socials": [
       {
@@ -396,7 +403,7 @@
       },
       {
         "title": "Öğrenme",
-        "description": "Yapay zeka ve yazılım konularında çalışma grupları ve etkinlikler düzenliyoruz."
+        "description": "Yapay zeka yazılım, donanım ve otonom sistemler gibi konularda çalışma grupları ve etkinlikler düzenliyoruz."
       }
     ]
   }
