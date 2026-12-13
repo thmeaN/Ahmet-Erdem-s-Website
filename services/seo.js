@@ -1,9 +1,10 @@
 // Arama motorları (SEO) ve yapay zeka yanıt motorları (GEO) için üst veri.
 // Her şey siteData.json içeriğinden üretilir; panelden yapılan değişiklik buraya da yansır.
 
-// Canlı adres: SITE_URL (özel alan adı) > Render'ın verdiği adres > isteğin geldiği adres
+// Sitenin asıl adresi. Canlıda onrender.com üzerinden açılsa bile arama motorlarına bu verilir.
+const SITE_URL = "https://ozturkerdem.com.tr";
 const baseUrl = (req) =>
-  (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || `${req.protocol}://${req.get("host")}`).replace(/\/+$/, "");
+  (process.env.SITE_URL || (process.env.RENDER ? SITE_URL : `${req.protocol}://${req.get("host")}`)).replace(/\/+$/, "");
 
 const plain = (html) => String(html || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
