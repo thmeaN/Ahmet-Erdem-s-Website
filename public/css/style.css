@@ -61,8 +61,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #ffb703; outline-offs
 .top-static-navbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 3px solid var(--accent); }
 .nav-container { max-width: 1140px; margin: 0 auto; padding: 0 24px; min-height: 64px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: stretch; }
 .nav-brand { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; text-transform: uppercase; }
-.nav-brand img { width: 32px; height: 32px; object-fit: contain; }
-[data-theme="dark"] .nav-brand img { filter: invert(1); }
+.nav-brand img { width: 36px; height: 36px; object-fit: contain; }
+.nav-brand .logo-dark,
+[data-theme="dark"] .nav-brand .logo-light { display: none; }
+[data-theme="dark"] .nav-brand .logo-dark { display: block; }
 .nav-right-group { display: flex; align-items: stretch; gap: 12px; }
 .nav-links-list { display: flex; }
 .nav-link-item { display: flex; align-items: center; padding: 0 18px; font-family: "Saira Semi Condensed", sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; color: var(--strong); }

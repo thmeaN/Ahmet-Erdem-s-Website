@@ -2,8 +2,9 @@
   "site": {
     "brand": {
       "name": "Erdem",
-      "logo": "/Pictures/Logom%20Arka%20Plans%C4%B1z.png",
-      "favicon": "/Pictures/Logom%20Arka%20Plan%20Beyaz.png"
+      "logo": "/Pictures/logo.svg",
+      "logoDark": "/Pictures/logo-koyu.svg",
+      "favicon": "/Pictures/favicon.png"
     },
     "nav": [
       {

@@ -1,7 +1,7 @@
 <nav class="top-static-navbar">
   <div class="nav-container">
-    <a href="/" class="nav-brand" <%- ed('site.brand.name,site.brand.logo') %>>
-      <% if (site.brand.logo) { %><img src="<%= site.brand.logo %>" alt="" /><% } %>
+    <a href="/" class="nav-brand" <%- ed('site.brand.name,site.brand.logo,site.brand.logoDark') %>>
+      <% if (site.brand.logo) { %><img class="logo-light" src="<%= site.brand.logo %>" alt="" /><img class="logo-dark" src="<%= site.brand.logoDark || site.brand.logo %>" alt="" /><% } %>
       <span><%= site.brand.name %></span>
     </a>
     <div class="nav-right-group">

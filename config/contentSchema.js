@@ -24,6 +24,7 @@ module.exports = [
     fields: [
       f("site.brand.name", "Sol üstteki ad"),
       f("site.brand.logo", "Logo", "image"),
+      f("site.brand.logoDark", "Logo (koyu tema, boşsa üstteki kullanılır)", "image"),
       f("site.brand.favicon", "Sekme simgesi", "image"),
       f("site.nav", "Menü", "list", { titleKey: "label", item: [f("label", "Yazı"), f("url", "Adres (örn. /hakkimda)", "url")] }),
       f("site.footer.text", "Alt bilgi yazısı ({yil} güncel yıla dönüşür)"),
