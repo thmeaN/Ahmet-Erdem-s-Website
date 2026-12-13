@@ -7,44 +7,44 @@
   <%- include('partials/navbar') %>
 
   <main class="poster">
-    <header class="head project-head" data-project="<%= project.id %>">
+    <header class="head project-head" style="<%= paint(project.color) %>" <%- ed('projects.' + index + '.color') %>>
       <div class="wrap head-split">
         <div>
-          <a href="/projelerim" class="back-link"><i class="bi bi-arrow-left"></i> Tüm projeler</a>
-          <p class="chapter-meta"><%= [project.status, project.featuredBadge].filter(Boolean).join(' · ') %></p>
-          <h1><%= project.name %></h1>
-          <p class="head-lead"><%= project.tagline %></p>
+          <a href="/projelerim" class="back-link" <%- ed('site.detail.backLabel') %>><i class="bi bi-arrow-left"></i> <%= site.detail.backLabel %></a>
+          <p class="chapter-meta" <%- ed('projects.' + index + '.status') %>><%= [project.status, project.featuredBadge].filter(Boolean).join(' · ') %></p>
+          <h1 <%- ed('projects.' + index + '.name') %>><%= project.name %></h1>
+          <p class="head-lead" <%- ed('projects.' + index + '.tagline') %>><%= project.tagline %></p>
           <div class="intro-buttons">
-            <% if (project.githubUrl) { %><a class="pill" href="<%= project.githubUrl %>" target="_blank" rel="noopener"><i class="bi bi-github brand-github"></i> Kaynak kodu</a><% } %>
-            <% if (project.liveUrl) { %><a class="pill" href="<%= project.liveUrl %>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Canlı incele</a><% } %>
+            <% if (project.githubUrl) { %><a class="pill" href="<%= project.githubUrl %>" target="_blank" rel="noopener"><i class="bi bi-github brand-github"></i> <%= site.detail.codeLabel %></a><% } %>
+            <% if (project.liveUrl) { %><a class="pill" href="<%= project.liveUrl %>" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> <%= site.detail.liveLabel %></a><% } %>
           </div>
         </div>
-        <%- include('partials/projectVisual', { project }) %>
+        <div <%- ed('projects.' + index + '.art') %>><%- include('partials/projectVisual', { project }) %></div>
       </div>
     </header>
 
     <div class="wrap section detail-split">
       <article>
         <% if (project.problemSolution) { %>
-          <h2>Ne yapıyor?</h2>
-          <p class="big-text"><%= project.problemSolution %></p>
+          <h2 <%- ed('site.detail.whatTitle') %>><%= site.detail.whatTitle %></h2>
+          <p class="big-text" <%- ed('projects.' + index + '.problemSolution') %>><%= project.problemSolution %></p>
         <% } %>
         <% if (project.flow && project.flow.length) { %>
-          <h2><%= project.status ? 'Nasıl çalışacak?' : 'Nasıl çalışıyor?' %></h2>
+          <h2 <%- ed('site.detail.howTitle,site.detail.howPlannedTitle') %>><%= project.status ? site.detail.howPlannedTitle : site.detail.howTitle %></h2>
           <ol class="steps">
-            <% project.flow.forEach(step => { %><li><%= step %></li><% }); %>
+            <% project.flow.forEach(step => { %><li <%- ed('projects.' + index + '.flow') %>><%= step %></li><% }); %>
           </ol>
         <% } %>
       </article>
       <aside>
         <% if (project.role || project.roleDescription) { %>
-          <h3>Rolüm</h3>
-          <p><b><%= project.role || 'Geliştirici' %></b></p>
-          <p><%= project.roleDescription %></p>
+          <h3 <%- ed('site.detail.roleLabel') %>><%= site.detail.roleLabel %></h3>
+          <p <%- ed('projects.' + index + '.role') %>><b><%= project.role || site.detail.defaultRole %></b></p>
+          <p <%- ed('projects.' + index + '.roleDescription') %>><%= project.roleDescription %></p>
         <% } %>
         <% if (project.techStack && project.techStack.length) { %>
-          <h3><%= project.status ? 'Planlanan teknolojiler' : 'Kullanılan teknolojiler' %></h3>
-          <ul class="plain-list">
+          <h3><%= project.status ? site.detail.techPlannedTitle : site.detail.techTitle %></h3>
+          <ul class="plain-list" <%- ed('projects.' + index + '.techStack') %>>
             <% project.techStack.forEach(t => { %><li><%= t %></li><% }); %>
           </ul>
         <% } %>
@@ -52,8 +52,8 @@
     </div>
 
     <% if (next) { %>
-      <a class="next-project" data-project="<%= next.id %>" href="/projelerim/<%= encodeURIComponent(next.id) %>">
-        <span class="wrap"><span>Sıradaki proje</span><strong><%= next.name %> <i class="bi bi-arrow-right"></i></strong></span>
+      <a class="next-project" style="<%= paint(next.color) %>" href="/projelerim/<%= encodeURIComponent(next.id) %>">
+        <span class="wrap"><span <%- ed('site.detail.nextLabel') %>><%= site.detail.nextLabel %></span><strong><%= next.name %> <i class="bi bi-arrow-right"></i></strong></span>
       </a>
     <% } %>
   </main>

@@ -7,37 +7,38 @@
   <%- include('partials/navbar') %>
 
   <main class="poster">
-    <header class="head head-navy">
+    <header class="head" style="<%= paint(site.colors.header) %>" <%- ed('site.colors.header,about.art') %>>
       <div class="wrap head-split">
         <div>
-        <h1><%= about.title %></h1>
-        <% if (about.subtitle) { %><p><%= about.subtitle %></p><% } %>
+        <h1 <%- ed('about.title') %>><%= about.title %></h1>
+        <% if (about.subtitle) { %><p <%- ed('about.subtitle') %>><%= about.subtitle %></p><% } %>
         </div>
-        <%- include('partials/headArt', { kind: 'me' }) %>
+        <% if (about.art !== 'none') { %><%- include('partials/headArt', { kind: about.art }) %><% } %>
       </div>
     </header>
 
     <section class="wrap section story">
-      <h2><%= about.bioTitle %></h2>
+      <h2 <%- ed('about.bioTitle') %>><%= about.bioTitle %></h2>
       <div>
-        <% (about.bioParagraphs || []).forEach(p => { %><p class="big-text"><%- p %></p><% }); %>
+        <% (about.bioParagraphs || []).forEach((p, i) => { %><p class="big-text" <%- it('about.bioParagraphs.' + i) %>><%- p %></p><% }); %>
       </div>
     </section>
 
     <% if (about.focusPoints && about.focusPoints.length) { %>
-      <section class="band band-coral">
+      <section class="band" style="<%= paint(site.colors.band) %>" <%- ed('site.colors.band') %>>
         <div class="wrap duo">
-          <% about.focusPoints.forEach(fp => { %>
-            <div><h2><%= fp.title %></h2><p><%= fp.description %></p></div>
+          <% about.focusPoints.forEach((fp, i) => { %>
+            <div <%- it('about.focusPoints.' + i) %>><h2><%= fp.title %></h2><p><%= fp.description %></p></div>
           <% }); %>
         </div>
       </section>
     <% } %>
 
+    <% if ((about.skillCategories || []).length) { %>
     <section class="wrap section">
-      <h2>Kullandıklarım</h2>
-      <% (about.skillCategories || []).forEach(cat => { %>
-        <div class="skill-row">
+      <h2 <%- ed('about.skillsTitle') %>><%= about.skillsTitle %></h2>
+      <% (about.skillCategories || []).forEach((cat, i) => { %>
+        <div class="skill-row" <%- it('about.skillCategories.' + i) %>>
           <h3><%= cat.title %></h3>
           <ul class="inline-list">
             <% (cat.tags || []).forEach(tag => { %><li><%= tag %></li><% }); %>
@@ -45,20 +46,21 @@
         </div>
       <% }); %>
     </section>
+    <% } %>
 
     <% if (certificates.length) { %>
-      <section class="band band-sky" id="sertifikalar">
+      <section class="band" id="sertifikalar" style="<%= paint(site.colors.soft) %>" <%- ed('site.colors.soft') %>>
         <div class="wrap">
-          <h2>Sertifikalar</h2>
+          <h2 <%- ed('about.certificatesTitle') %>><%= about.certificatesTitle %></h2>
           <div class="certs">
-            <% certificates.forEach(cert => { %>
-              <article id="<%= cert.id %>">
-                <img src="<%= cert.imageUrl || '/Pictures/sertifika1.jpg' %>" alt="<%= cert.title %>" />
+            <% certificates.forEach((cert, i) => { %>
+              <article id="<%= cert.id %>" <%- it('certificates.' + i) %>>
+                <% if (cert.imageUrl) { %><img src="<%= cert.imageUrl %>" alt="<%= cert.title %>" /><% } else { %><span></span><% } %>
                 <div>
                   <p class="chapter-meta"><%= cert.issuer %></p>
                   <h3><%= cert.title %></h3>
                   <p><%= cert.description %></p>
-                  <% if (cert.verifyUrl) { %><a class="under-link" href="<%= cert.verifyUrl %>" target="_blank" rel="noopener">Doğrula <i class="bi bi-arrow-right"></i></a><% } %>
+                  <% if (cert.verifyUrl) { %><a <%- ed('certificates.' + i + '.verifyUrl') %> class="under-link" href="<%= cert.verifyUrl %>" target="_blank" rel="noopener"><%= about.verifyLabel %> <i class="bi bi-arrow-right"></i></a><% } %>
                 </div>
               </article>
             <% }); %>
@@ -68,8 +70,8 @@
     <% } %>
 
     <section class="wrap section closing">
-      <p class="big-text"><%= about.ctaText || 'Birlikte çalışmak için:' %></p>
-      <div class="intro-buttons"><%- include('partials/socialButtons', { socials: profile.socials, mail: true }) %></div>
+      <p class="big-text" <%- ed('about.ctaText') %>><%= about.ctaText %></p>
+      <div class="intro-buttons"><%- include('partials/socialButtons', { list: profile.socials, mail: true, base: 'profile.socials' }) %></div>
     </section>
   </main>
 

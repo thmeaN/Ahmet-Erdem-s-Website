@@ -7,44 +7,48 @@
   <%- include('partials/navbar') %>
 
   <main class="poster">
-    <header class="head head-teal">
+    <header class="head" style="<%= paint(site.colors.club) %>" <%- ed('site.colors.club,leadership.art') %>>
       <div class="wrap head-split">
         <div>
-        <h1><%= leadership.roleTitle %></h1>
-        <p><%= leadership.subtitle %></p>
-        <div class="intro-buttons"><%- include('partials/socialButtons', { socials: { instagram: leadership.instagramUrl, linkedin: leadership.linkedinUrl }, mail: false }) %></div>
+        <h1 <%- ed('leadership.roleTitle') %>><%= leadership.roleTitle %></h1>
+        <p <%- ed('leadership.subtitle') %>><%= leadership.subtitle %></p>
+        <div class="intro-buttons"><%- include('partials/socialButtons', { list: leadership.socials, mail: false, base: 'leadership.socials' }) %></div>
         </div>
-        <%- include('partials/headArt', { kind: 'club' }) %>
+        <% if (leadership.art !== 'none') { %><%- include('partials/headArt', { kind: leadership.art }) %><% } %>
       </div>
     </header>
 
     <% if (leadership.stats && leadership.stats.length) { %>
       <section class="wrap section numbers">
-        <% leadership.stats.forEach(stat => { %>
-          <div><strong><%= stat.number %></strong><h3><%= stat.title %></h3><p><%= stat.description %></p></div>
+        <% leadership.stats.forEach((stat, i) => { %>
+          <div <%- it('leadership.stats.' + i) %>><strong><%= stat.number %></strong><h3><%= stat.title %></h3><p><%= stat.description %></p></div>
         <% }); %>
       </section>
     <% } %>
 
-    <section class="band band-navy">
-      <div class="wrap story">
-        <h2>Ne yapıyoruz?</h2>
-        <div><% (leadership.descriptionParagraphs || []).forEach(p => { %><p class="big-text"><%- p %></p><% }); %></div>
-      </div>
-    </section>
+    <% if ((leadership.descriptionParagraphs || []).length) { %>
+      <section class="band" style="<%= paint(site.colors.header) %>" <%- ed('site.colors.header') %>>
+        <div class="wrap story">
+          <h2 <%- ed('leadership.aboutTitle') %>><%= leadership.aboutTitle %></h2>
+          <div><% leadership.descriptionParagraphs.forEach((p, i) => { %><p class="big-text" <%- it('leadership.descriptionParagraphs.' + i) %>><%- p %></p><% }); %></div>
+        </div>
+      </section>
+    <% } %>
 
-    <section class="wrap section">
-      <h2>Takım alanları</h2>
-      <ul class="team-list">
-        <li>Robotaksi</li><li>İnsansız Kara Aracı</li><li>İnsansız Hava Aracı</li><li>FPV Drone</li><li>Robolig</li><li>Maden Teknolojileri</li>
-      </ul>
-    </section>
+    <% if ((leadership.teams || []).length) { %>
+      <section class="wrap section">
+        <h2 <%- ed('leadership.teamsTitle') %>><%= leadership.teamsTitle %></h2>
+        <ul class="team-list">
+          <% leadership.teams.forEach((team, i) => { %><li <%- it('leadership.teams.' + i) %>><%= team %></li><% }); %>
+        </ul>
+      </section>
+    <% } %>
 
     <% if (leadership.pillars && leadership.pillars.length) { %>
-      <section class="band band-coral">
+      <section class="band" style="<%= paint(site.colors.band) %>" <%- ed('site.colors.band') %>>
         <div class="wrap duo">
-          <% leadership.pillars.forEach(pillar => { %>
-            <div><h2><%= pillar.title %></h2><p><%= pillar.description %></p></div>
+          <% leadership.pillars.forEach((pillar, i) => { %>
+            <div <%- it('leadership.pillars.' + i) %>><h2><%= pillar.title %></h2><p><%= pillar.description %></p></div>
           <% }); %>
         </div>
       </section>

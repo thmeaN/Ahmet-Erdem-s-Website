@@ -1,74 +1,158 @@
 {
+  "site": {
+    "brand": {
+      "name": "Erdem",
+      "logo": "/Pictures/Logom%20Arka%20Plans%C4%B1z.png",
+      "favicon": "/Pictures/Logom%20Arka%20Plan%20Beyaz.png"
+    },
+    "nav": [
+      {
+        "label": "Giriş",
+        "url": "/"
+      },
+      {
+        "label": "Hakkımda",
+        "url": "/hakkimda"
+      },
+      {
+        "label": "Projelerim",
+        "url": "/projelerim"
+      },
+      {
+        "label": "Liderlik",
+        "url": "/liderlik"
+      },
+      {
+        "label": "İletişim",
+        "url": "/iletisim"
+      }
+    ],
+    "footer": {
+      "text": "© {yil} Ahmet Erdem Öztürk. Bilgisayar Mühendisliği Portfolyosu."
+    },
+    "colors": {
+      "intro": "#0e6478",
+      "header": "#1f2a44",
+      "club": "#0e6478",
+      "band": "#c2413a",
+      "soft": "#d6e6f7",
+      "contact": "#0e6478",
+      "accent": "#0e6478",
+      "accentDark": "#5ccbd9"
+    },
+    "home": {
+      "pageTitle": "Portfolyo",
+      "contactButton": "Bana yaz",
+      "certificatesLink": "Sertifikalarım",
+      "projectsTitle": "Projelerim",
+      "detailsLabel": "Ayrıntılar",
+      "waves": true
+    },
+    "projectsPage": {
+      "title": "Projelerim",
+      "subtitle": "Şu an uğraştıklarım ve daha önce yaptıklarım.",
+      "emptyText": "Henüz proje eklenmedi."
+    },
+    "detail": {
+      "backLabel": "Tüm projeler",
+      "whatTitle": "Ne yapıyor?",
+      "howTitle": "Nasıl çalışıyor?",
+      "howPlannedTitle": "Nasıl çalışacak?",
+      "roleLabel": "Rolüm",
+      "defaultRole": "Geliştirici",
+      "techTitle": "Kullanılan teknolojiler",
+      "techPlannedTitle": "Planlanan teknolojiler",
+      "codeLabel": "Kaynak kodu",
+      "liveLabel": "Canlı incele",
+      "nextLabel": "Sıradaki proje"
+    },
+    "contact": {
+      "title": "Bana yaz",
+      "lead": "Proje, staj, kulüp ya da sadece tanışmak için yazabilirsin.",
+      "locationText": "İstanbul, Türkiye",
+      "formTitle": "Mesaj gönder",
+      "formIntro": "Sana yazdığın e-posta adresinden dönerim.",
+      "nameLabel": "Adınız Soyadınız *",
+      "namePlaceholder": "Örn: Ahmet Erdem",
+      "emailLabel": "E-posta Adresiniz *",
+      "emailPlaceholder": "mail@ornek.com",
+      "messageLabel": "Mesajınız *",
+      "messagePlaceholder": "Mesajınızı, proje fikrinizi veya teklifinizi buraya yazabilirsiniz...",
+      "submitLabel": "Mesajı Gönder",
+      "sendingLabel": "Gönderiliyor...",
+      "sentLabel": "Mesaj Gönderildi!",
+      "successText": "Mesajınız başarıyla iletildi! En kısa sürede dönüş yapacağım."
+    }
+  },
   "profile": {
     "name": "Ahmet Erdem Öztürk",
     "statusBadge": "Bilgisayar Mühendisliği",
     "location": "Eskişehir",
-    "tagline": "AI & Yazılım",
     "avatar": "/Pictures/fotograf.jpg",
-    "heroGreeting": "Portfolyoma Hoş Geldin",
-    "typewriterText": "Selam, Adım <br />Ahmet Erdem.",
-    "bioLead": "Bilgisayar mühendisliği okuyorum, <b>A.T.A.K. kulübünün kurucu başkanıyım</b>. Yapay zeka ve robotlarla uğraşıyorum.",
-    "socials": {
-      "linkedin": "https://www.linkedin.com/in/ahmet-erdem-%C3%B6zt%C3%BCrk-a17683248/",
-      "github": "https://github.com/thmeaN",
-      "kaggle": "https://www.kaggle.com/nsomnia",
-      "instagram": "https://www.instagram.com/erdemooztrk/",
-      "discord": "https://discord.com/users/somnia_._",
-      "telegram": "https://t.me/thmeaN"
-    },
-    "highlights": [
+    "bioLead": "Yapay zeka ve otonom sistemlerle uğraşıyorum, yazdığım şeyin gerçek hayatta bir işe yaramasını önemsiyorum. <b>ATAK kulübünün kurucu başkanıyım</b>; arkadaşlarımla TEKNOFEST takımları kuruyoruz.",
+    "socials": [
       {
-        "icon": "💡",
-        "title": "Teknik Birikim & Hakkımda",
-        "description": "Yapay zeka, NLP, Python, Java, Flutter ve modern web mimarileri üzerine yetkinliklerimi ve vizyonumu keşfedin.",
-        "linkUrl": "/hakkimda",
-        "linkText": "Profili Gör",
-        "badge": ""
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ahmet-erdem-%C3%B6zt%C3%BCrk-a17683248/",
+        "icon": "linkedin",
+        "image": "",
+        "color": "#0a66c2",
+        "show": true,
+        "footer": true
       },
       {
-        "icon": "🚀",
-        "title": "A.T.A.K. Kulübü Başkanlığı",
-        "description": "400+ üyeli Akılcı Teknoloji ve Araştırma Kulübü ile TEKNOFEST ve AR-GE projeleri koordinasyon çalışmaları.",
-        "linkUrl": "/liderlik",
-        "linkText": "Liderlik Detayları",
-        "badge": "Topluluk"
+        "label": "GitHub",
+        "url": "https://github.com/thmeaN",
+        "icon": "github",
+        "image": "",
+        "color": "#111827",
+        "show": true,
+        "footer": true
       },
       {
-        "icon": "💻",
-        "title": "Öne Çıkan Projelerim",
-        "description": "Snapframe (TEKNOFEST Türkçe AI Asistanı), Motionbridge (Touchpad kontrolü) ve diğer yazılım çalışmaları.",
-        "linkUrl": "/projelerim",
-        "linkText": "Projeleri İncele",
-        "badge": ""
+        "label": "Instagram",
+        "url": "https://www.instagram.com/erdemooztrk/",
+        "icon": "instagram",
+        "image": "",
+        "color": "#d62976",
+        "show": true,
+        "footer": false
+      },
+      {
+        "label": "Telegram",
+        "url": "https://t.me/thmeaN",
+        "icon": "telegram",
+        "image": "",
+        "color": "#229ed9",
+        "show": false,
+        "footer": false
       }
     ]
   },
   "about": {
     "title": "Hakkımda",
     "subtitle": "",
-    "breadcrumb": "Kendim Hakkında",
+    "art": "laptop",
     "bioTitle": "Merhaba, ben Ahmet Erdem",
     "bioParagraphs": [
-      "Eskişehir'de yaşıyorum, <b>bilgisayar mühendisliği</b> okuyorum. Kod yazmanın yanında, yazdığım şeyin gerçek hayatta bir işe yaramasını önemsiyorum.",
-      "Daha çok <b>yapay zeka</b>, dil modelleri ve <b>Flutter / Java</b> tarafında proje yaptım.",
-      "<b>A.T.A.K. (Akılcı Teknoloji ve Araştırma Kulübü)</b> kurucu başkanıyım. Arkadaşlarımla başta TEKNOFEST olmak üzere yarışmalara takım hazırlıyoruz."
+      "İstanbul'da yaşıyorum, <b>bilgisayar mühendisliği</b> okuyorum. Sistemler kurmayı ve bunların işlediğini görmeyi seviyorum. Kendi yönetim yeteneğimi geliştirmeye çalışıyorum.",
+      "Daha çok <b>yapay zeka</b>, dil modelleri ve otonom sistemler tarafında proje yaptım.",
+      "<b>ATAK (Akılcı Teknoloji ve Araştırma Kulübü)</b> kurucu başkanıyım. Arkadaşlarımla başta TEKNOFEST olmak üzere yarışmalara takım hazırlıyoruz."
     ],
     "focusPoints": [
       {
-        "icon": "🎯",
         "title": "Hedefim",
         "description": "Otonom sistemler geliştiren, ekip kurup yönetebilen bir mühendis olmak."
       },
       {
-        "icon": "🤝",
         "title": "Nasıl çalışırım",
         "description": "Açık konuşurum, bildiğimi ekiple paylaşırım, kodu okunur yazmaya çalışırım."
       }
     ],
+    "skillsTitle": "Kullandıklarım",
     "skillCategories": [
       {
         "title": "Yapay Zeka & Veri",
-        "isAccent": true,
         "tags": [
           "Python",
           "LLM & Fine Tuning",
@@ -79,7 +163,6 @@
       },
       {
         "title": "Mobil & Masaüstü Yazılım",
-        "isAccent": false,
         "tags": [
           "Java",
           "Flutter",
@@ -89,7 +172,6 @@
       },
       {
         "title": "Web & Veritabanı & Altyapı",
-        "isAccent": false,
         "tags": [
           "Node.js",
           "Express",
@@ -99,19 +181,19 @@
           "Notion"
         ]
       }
-    ]
+    ],
+    "certificatesTitle": "Sertifikalar",
+    "verifyLabel": "Doğrula",
+    "ctaText": "Birlikte çalışmak için:"
   },
   "projects": [
     {
       "id": "proj-robotaksi",
       "name": "Robotaksi",
       "tagline": "TEKNOFEST 2027 hedefli, sıfırdan elektrikli otonom araç",
-      "featuredBadge": "TEKNOFEST 2027",
       "status": "Geliştiriliyor",
-      "tags": [
-        "Otonom Sistemler"
-      ],
-      "problemSolution": "A.T.A.K. Robotaksi takımı olarak Robotaksi-Binek Otonom Araç Yarışması Özgün Araç kategorisi için sıfırdan elektrikli bir araç hazırlıyoruz. Araç tasarımı ilerliyor, henüz nihai değil.",
+      "featuredBadge": "TEKNOFEST 2027",
+      "problemSolution": "ATAK Robotaksi takımı olarak Robotaksi-Binek Otonom Araç Yarışması Özgün Araç kategorisi için sıfırdan elektrikli bir araç hazırlıyoruz. Projenin kaptanlığını ben yürütüyorum.",
       "role": "Takım Kaptanı & Yazılım Geliştirici",
       "roleDescription": "Takım koordinasyonunu yürütüyor, yazılım tarafında çalışıyorum.",
       "techStack": [
@@ -128,19 +210,17 @@
       ],
       "githubUrl": "",
       "liveUrl": "",
+      "color": "#1f2a44",
+      "art": "car",
       "imageUrl": ""
     },
     {
       "id": "proj-pusula",
       "name": "PUSULA",
       "tagline": "Mühendislik Fakültesi için yapay zeka destekli rehber robot",
-      "featuredBadge": "ÜNİDES",
       "status": "Geliştiriliyor",
-      "tags": [
-        "Yapay Zeka",
-        "Robotik"
-      ],
-      "problemSolution": "BŞEÜ Mühendislik Fakültesi için yaklaşık 140 cm boyunda bir rehber robot geliştiriyoruz. Fakülte, bölüm, duyuru ve konum sorularını yerel bir dil modeli ve bilgi bankasıyla (RAG) yanıtlaması, fakülte içinde refakat etmesi hedefleniyor. Proje tasarım ve yapay zeka mimarisi planlama aşamasında.",
+      "featuredBadge": "ÜNİDES",
+      "problemSolution": "BŞEÜ Mühendislik Fakültesi için yaklaşık 140 cm boyunda bir rehber robot geliştiriyoruz. Fakülte, bölüm, duyuru ve konum sorularını yerel bir dil modeli ve bilgi bankasıyla (RAG) yanıtlaması, fakülte içinde refakat etmesi hedefleniyor. Projenin fikir aşamasından sonlanma aşamasına kadar liderliğini yaptım.",
       "role": "Proje Yöneticisi & Yapay Zeka Sorumlusu",
       "roleDescription": "Geliştirme sürecini yönetiyor, yapay zeka bileşenlerinden sorumluyum.",
       "techStack": [
@@ -157,17 +237,16 @@
       ],
       "githubUrl": "",
       "liveUrl": "",
+      "color": "#c2413a",
+      "art": "robot",
       "imageUrl": ""
     },
     {
       "id": "proj-snapframe-2024",
       "name": "Snapframe",
       "tagline": "Türkçe söylediğini bilgisayarda yapan asistan",
-      "featuredBadge": "TEKNOFEST 2024",
-      "tags": [
-        "Yapay Zeka",
-        "NLP & LLM"
-      ],
+      "status": "",
+      "featuredBadge": "TEKNOFEST 2026",
       "problemSolution": "TEKNOFEST için geliştirdik. Türkçe komutu JSON aksiyonlarına çeviriyor ve bilgisayarı buna göre kullanıyor. Özellikle engelli bireylerin bilgisayar kullanmasını kolaylaştırmak istedik.",
       "role": "Proje Kaptanı & Yazılım Geliştirici",
       "roleDescription": "Takımı koordine ettim; asistanın mimarisini, dil işleme kısmını ve arayüzü geliştirdim.",
@@ -179,26 +258,24 @@
         "Git",
         "Notion"
       ],
-      "githubUrl": "",
-      "liveUrl": "",
-      "imageUrl": "",
       "flow": [
         "Türkçe komut",
         "LLM",
         "JSON aksiyon",
         "Bilgisayar"
-      ]
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "color": "#d6e6f7",
+      "art": "window",
+      "imageUrl": ""
     },
     {
       "id": "proj-ocean-pomodoro",
       "name": "Ocean Pomodoro",
       "tagline": "Odaklandıkça balık tuttuğun bir pomodoro uygulaması",
-      "featuredBadge": "Ders projesi",
       "status": "Geliştiriliyor",
-      "tags": [
-        "Mobil",
-        "Oyunlaştırma"
-      ],
+      "featuredBadge": "Ders projesi",
       "problemSolution": "Süreyi seçip çalışmaya başlıyorsun, süre dolunca balığı çekiyorsun. Uzun seans nadir balık şansını artırıyor; yarıda bırakırsan balık kaçıyor. Yakaladıkların koleksiyona ve adanın çevresine ekleniyor. İnternetsiz çalışıyor.",
       "role": "Yazılım Geliştirici",
       "roleDescription": "Uygulamayı Flutter ile geliştiriyorum; 3D modelleri ekipteki tasarımcı hazırlıyor.",
@@ -208,8 +285,11 @@
         "Riverpod",
         "SQLite"
       ],
+      "flow": [],
       "githubUrl": "",
       "liveUrl": "",
+      "color": "#0e6478",
+      "art": "boat",
       "imageUrl": ""
     }
   ],
@@ -240,49 +320,64 @@
     }
   ],
   "leadership": {
-    "clubName": "A.T.A.K.",
-    "roleTitle": "A.T.A.K. Kulübü",
+    "roleTitle": "ATAK Kulübü",
     "subtitle": "Akılcı Teknoloji ve Araştırma Kulübü",
-    "instagramUrl": "https://www.instagram.com/atak.bseu/",
-    "linkedinUrl": "https://www.linkedin.com/company/ak%C4%B1lc%C4%B1-teknoloji-ve-ara%C5%9Ft%C4%B1rma-kul%C3%BCb%C3%BC/",
+    "art": "club",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/company/ak%C4%B1lc%C4%B1-teknoloji-ve-ara%C5%9Ft%C4%B1rma-kul%C3%BCb%C3%BC/",
+        "icon": "linkedin",
+        "image": "",
+        "color": "#0a66c2",
+        "show": true
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/atak.bseu/",
+        "icon": "instagram",
+        "image": "",
+        "color": "#d62976",
+        "show": true
+      }
+    ],
+    "stats": [
+      {
+        "number": "400+",
+        "title": "üye",
+        "description": "Farklı bölümlerden öğrenciler."
+      },
+      {
+        "number": "TEKNOFEST",
+        "title": "takımları",
+        "description": "Başvuru, ekip kurma ve süreç takibi."
+      },
+      {
+        "number": "Atölyeler",
+        "title": "ve çalışma grupları",
+        "description": "Yapay zeka ve yazılım üzerine birlikte öğreniyoruz."
+      }
+    ],
+    "aboutTitle": "Ne yapıyoruz?",
     "descriptionParagraphs": [
       "Kulübün kurucu başkanıyım. Danışmanımız <b>Prof. Dr. Cihan Karakuzu</b>.",
       "Amacımız etkinlikten çok proje üretmek: takım kuruyoruz, yarışmalara hazırlanıyoruz, yaparken öğreniyoruz."
     ],
-    "stats": [
-      {
-        "id": "stat-1",
-        "icon": "👥",
-        "number": "400+",
-        "title": "üye",
-        "description": "Farklı bölümlerden öğrenciler.",
-        "isHighlighted": false
-      },
-      {
-        "id": "stat-2",
-        "icon": "🚀",
-        "number": "TEKNOFEST",
-        "title": "takımları",
-        "description": "Başvuru, ekip kurma ve süreç takibi.",
-        "isHighlighted": true
-      },
-      {
-        "id": "stat-3",
-        "icon": "🧠",
-        "number": "Atölyeler",
-        "title": "ve çalışma grupları",
-        "description": "Yapay zeka ve yazılım üzerine birlikte öğreniyoruz.",
-        "isHighlighted": false
-      }
+    "teamsTitle": "Takım alanları",
+    "teams": [
+      "Robotaksi",
+      "İnsansız Kara Aracı",
+      "İnsansız Hava Aracı",
+      "FPV Drone",
+      "Robolig",
+      "Maden Teknolojileri"
     ],
     "pillars": [
       {
-        "id": "pillar-1",
         "title": "Takımlar",
         "description": "Yarışma takımlarını kuruyor, görevleri paylaştırıyor ve süreci takip ediyoruz."
       },
       {
-        "id": "pillar-2",
         "title": "Öğrenme",
         "description": "Yapay zeka ve yazılım konularında çalışma grupları ve etkinlikler düzenliyoruz."
       }

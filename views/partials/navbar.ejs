@@ -1,16 +1,14 @@
 <nav class="top-static-navbar">
   <div class="nav-container">
-    <a href="/" class="nav-brand">
-      <img src="/Pictures/Logom%20Arka%20Plans%C4%B1z.png" alt="Erdem" />
-      <span>Erdem</span>
+    <a href="/" class="nav-brand" <%- ed('site.brand.name,site.brand.logo') %>>
+      <% if (site.brand.logo) { %><img src="<%= site.brand.logo %>" alt="" /><% } %>
+      <span><%= site.brand.name %></span>
     </a>
     <div class="nav-right-group">
       <div class="nav-links-list" id="navLinks">
-        <a href="/" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>">Giriş</a>
-        <a href="/hakkimda" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'active' : '' %>">Hakkımda</a>
-        <a href="/projelerim" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'projects' ? 'active' : '' %>">Projelerim</a>
-        <a href="/liderlik" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'leadership' ? 'active' : '' %>">Liderlik</a>
-        <a href="/iletisim" class="nav-link-item <%= typeof activePage !== 'undefined' && activePage === 'contact' ? 'active' : '' %>">İletişim</a>
+        <% (site.nav || []).forEach((item, i) => { const on = item.url === '/' ? currentPath === '/' : currentPath === item.url || currentPath.startsWith(item.url + '/'); %>
+          <a href="<%= item.url %>" class="nav-link-item <%= on ? 'active' : '' %>" <%- it('site.nav.' + i) %>><%= item.label %></a>
+        <% }); %>
       </div>
       <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Koyu / Açık Temayı Değiştir" title="Temayı Değiştir">
         <i class="bi bi-moon-stars-fill theme-icon-moon"></i>

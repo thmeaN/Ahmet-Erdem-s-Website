@@ -3,13 +3,18 @@ const fs = require("fs/promises");
 const { randomUUID } = require("crypto");
 const multer = require("multer");
 const dataService = require("../services/dataService");
+const schema = require("../config/contentSchema");
+const { applySection, InvalidField } = require("../services/contentService");
+
+const UPLOAD_DIR = path.join(__dirname, "..", "public", "uploads");
+const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg|ico)$/i;
 
 const CONTACTS_PATH = path.join(__dirname, "..", "data", "contacts.jsonl");
 
 // Multer upload konfigürasyonu
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, "..", "public", "uploads"));
+    cb(null, UPLOAD_DIR);
   },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
@@ -25,7 +30,7 @@ const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
   fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith("image/")) {
+    if (file.mimetype.startsWith("image/") && IMAGE_EXT.test(file.originalname)) {
       cb(null, true);
     } else {
       cb(new Error("Yalnızca görsel dosyaları yüklenebilir!"));
@@ -92,8 +97,7 @@ exports.getAdminDashboard = async (req, res) => {
     // 3. Yüklenen Medyaları Listele
     let uploadedFiles = [];
     try {
-      const uploadDir = path.join(__dirname, "..", "public", "uploads");
-      const files = await fs.readdir(uploadDir);
+      const files = await fs.readdir(UPLOAD_DIR);
       uploadedFiles = files
         .filter((f) => f !== ".gitkeep")
         .map((f) => `/uploads/${f}`);
@@ -111,6 +115,7 @@ exports.getAdminDashboard = async (req, res) => {
       searchQuery,
       stats,
       siteData,
+      schema,
       uploadedFiles,
       activeTab,
       notification,
@@ -122,309 +127,39 @@ exports.getAdminDashboard = async (req, res) => {
 };
 
 /**
- * Profil & Hero Güncelleme
+ * İçerik kaydetme: her sekme aynı yoldan geçer
  */
-exports.updateProfile = async (req, res) => {
+exports.saveSection = async (req, res) => {
+  const section = schema.find((s) => s.id === req.params.section);
+  if (!section || !req.is("application/json")) {
+    return res.status(400).json({ ok: false, error: "Geçersiz istek" });
+  }
   try {
-    const siteData = await dataService.getSiteData();
-    const body = req.body;
-
-    const newProfile = {
-      ...siteData.profile,
-      name: body.name || siteData.profile.name,
-      statusBadge: body.statusBadge || "",
-      location: body.location || "",
-      tagline: body.tagline || "",
-      avatar: body.avatar || siteData.profile.avatar,
-      heroGreeting: body.heroGreeting || "",
-      typewriterText: body.typewriterText || "",
-      bioLead: body.bioLead || "",
-      socials: {
-        linkedin: body.linkedin || "",
-        github: body.github || "",
-        kaggle: body.kaggle || "",
-        instagram: body.instagram || "",
-        discord: body.discord || "",
-        telegram: body.telegram || "",
-      },
-    };
-
-    await dataService.updateSection("profile", newProfile);
-    res.redirect("/admin?tab=profile&success=Profil%20ve%20Ana%20Sayfa%20bilgileri%20g%C3%BCncellendi!");
+    const next = applySection(await dataService.getSiteData(), section, req.body || {});
+    await dataService.saveSiteData(next);
+    res.json({ ok: true });
   } catch (error) {
-    console.error("Profil güncelleme hatası:", error);
-    res.redirect("/admin?tab=profile&error=G%C3%BCncelleme%20ba%C5%9Far%C4%B1s%C4%B1z!");
+    if (error instanceof InvalidField) {
+      return res.status(400).json({ ok: false, error: error.message });
+    }
+    console.error("İçerik kaydetme hatası:", error);
+    res.status(500).json({ ok: false, error: "Kaydedilemedi" });
   }
 };
 
-/**
- * Hakkımda Güncelleme
- */
-exports.updateAbout = async (req, res) => {
+exports.deleteMedia = async (req, res) => {
+  const name = path.basename(req.params.name);
+  if (!IMAGE_EXT.test(name)) return res.status(400).json({ ok: false, error: "Geçersiz dosya" });
   try {
-    const siteData = await dataService.getSiteData();
-    const body = req.body;
-
-    // Biyografi paragrafları (satır satır ayrılır)
-    const rawParagraphs = String(body.bioParagraphs || "")
-      .split("\n")
-      .map((p) => p.trim())
-      .filter(Boolean);
-
-    // Odak Noktaları
-    const focusPoints = [];
-    if (body.focus_title && Array.isArray(body.focus_title)) {
-      for (let i = 0; i < body.focus_title.length; i++) {
-        if (body.focus_title[i]) {
-          focusPoints.push({
-            title: body.focus_title[i] || "",
-            description: body.focus_desc[i] || "",
-          });
-        }
-      }
+    const data = JSON.stringify(await dataService.getSiteData());
+    if (data.includes(`/uploads/${name}`)) {
+      return res.status(409).json({ ok: false, error: "Bu görsel sitede kullanılıyor; önce ilgili alandan kaldır." });
     }
-
-    // Yetenek Kategorileri
-    const skillCategories = [];
-    if (body.skill_category_title && Array.isArray(body.skill_category_title)) {
-      for (let i = 0; i < body.skill_category_title.length; i++) {
-        if (body.skill_category_title[i]) {
-          const rawTags = body.skill_category_tags[i] || "";
-          const tags = rawTags
-            .split(",")
-            .map((t) => t.trim())
-            .filter(Boolean);
-          skillCategories.push({
-            title: body.skill_category_title[i] || "",
-            isAccent: body.skill_category_accent && body.skill_category_accent.includes(String(i)),
-            tags,
-          });
-        }
-      }
-    }
-
-    const newAbout = {
-      ...siteData.about,
-      breadcrumb: body.breadcrumb || "👤 Kendim Hakkında",
-      title: body.title || siteData.about.title,
-      subtitle: body.subtitle || siteData.about.subtitle,
-      bioTitle: body.bioTitle || siteData.about.bioTitle,
-      bioParagraphs: rawParagraphs.length > 0 ? rawParagraphs : siteData.about.bioParagraphs,
-      focusPoints: focusPoints.length > 0 ? focusPoints : siteData.about.focusPoints,
-      skillCategories: skillCategories.length > 0 ? skillCategories : siteData.about.skillCategories,
-      ctaText: body.ctaText || siteData.about.ctaText,
-    };
-
-    await dataService.updateSection("about", newAbout);
-    res.redirect("/admin?tab=about&success=Hakk%C4%B1mda%20sayfas%C4%B1%20g%C3%BCncellendi!");
+    await fs.unlink(path.join(UPLOAD_DIR, name));
+    res.json({ ok: true });
   } catch (error) {
-    console.error("Hakkımda güncelleme hatası:", error);
-    res.redirect("/admin?tab=about&error=G%C3%BCncelleme%20ba%C5%9Far%C4%B1s%C4%B1z!");
-  }
-};
-
-/**
- * Projeler CRUD
- */
-exports.addProject = async (req, res) => {
-  try {
-    const body = req.body;
-    const tags = String(body.tags || "")
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
-    const techStack = String(body.techStack || "")
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
-
-    await dataService.addProject({
-      name: body.name,
-      tagline: body.tagline,
-      featuredBadge: body.featuredBadge,
-      tags,
-      problemSolution: body.problemSolution,
-      role: body.role,
-      roleDescription: body.roleDescription,
-      techStack,
-      githubUrl: body.githubUrl,
-      liveUrl: body.liveUrl,
-      imageUrl: body.imageUrl,
-    });
-
-    res.redirect("/admin?tab=projects&success=Yeni%20proje%20ba%C5%9Far%C4%B1yla%20eklendi!");
-  } catch (error) {
-    console.error("Proje ekleme hatası:", error);
-    res.redirect("/admin?tab=projects&error=Proje%20eklenemedi!");
-  }
-};
-
-exports.updateProject = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const body = req.body;
-    const tags = String(body.tags || "")
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
-    const techStack = String(body.techStack || "")
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
-
-    await dataService.updateProject(id, {
-      name: body.name,
-      tagline: body.tagline,
-      featuredBadge: body.featuredBadge,
-      tags,
-      problemSolution: body.problemSolution,
-      role: body.role,
-      roleDescription: body.roleDescription,
-      techStack,
-      githubUrl: body.githubUrl,
-      liveUrl: body.liveUrl,
-      imageUrl: body.imageUrl,
-    });
-
-    res.redirect("/admin?tab=projects&success=Proje%20g%C3%BCncellendi!");
-  } catch (error) {
-    console.error("Proje güncelleme hatası:", error);
-    res.redirect("/admin?tab=projects&error=Proje%20g%C3%BCncellenemedi!");
-  }
-};
-
-exports.deleteProject = async (req, res) => {
-  try {
-    const { id } = req.params;
-    await dataService.deleteProject(id);
-    if (req.accepts(["html", "json"]) === "json") {
-      return res.status(200).json({ ok: true, message: "Proje silindi" });
-    }
-    res.redirect("/admin?tab=projects&success=Proje%20silindi!");
-  } catch (error) {
-    console.error("Proje silme hatası:", error);
-    if (req.accepts(["html", "json"]) === "json") {
-      return res.status(500).json({ ok: false, error: "Proje silinemedi" });
-    }
-    res.redirect("/admin?tab=projects&error=Proje%20silinemedi!");
-  }
-};
-
-/**
- * Sertifikalar CRUD
- */
-exports.addCertificate = async (req, res) => {
-  try {
-    const body = req.body;
-    await dataService.addCertificate({
-      title: body.title,
-      issuer: body.issuer,
-      description: body.description,
-      imageUrl: body.imageUrl || "/Pictures/sertifika1.jpg",
-      verifyUrl: body.verifyUrl,
-    });
-    res.redirect("/admin?tab=certificates&success=Yeni%20sertifika%20eklendi!");
-  } catch (error) {
-    console.error("Sertifika ekleme hatası:", error);
-    res.redirect("/admin?tab=certificates&error=Sertifika%20eklenemedi!");
-  }
-};
-
-exports.updateCertificate = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const body = req.body;
-    await dataService.updateCertificate(id, {
-      title: body.title,
-      issuer: body.issuer,
-      description: body.description,
-      imageUrl: body.imageUrl,
-      verifyUrl: body.verifyUrl,
-    });
-    res.redirect("/admin?tab=certificates&success=Sertifika%20g%C3%BCncellendi!");
-  } catch (error) {
-    console.error("Sertifika güncelleme hatası:", error);
-    res.redirect("/admin?tab=certificates&error=Sertifika%20g%C3%BCncellenemedi!");
-  }
-};
-
-exports.deleteCertificate = async (req, res) => {
-  try {
-    const { id } = req.params;
-    await dataService.deleteCertificate(id);
-    if (req.accepts(["html", "json"]) === "json") {
-      return res.status(200).json({ ok: true, message: "Sertifika silindi" });
-    }
-    res.redirect("/admin?tab=certificates&success=Sertifika%20silindi!");
-  } catch (error) {
-    console.error("Sertifika silme hatası:", error);
-    if (req.accepts(["html", "json"]) === "json") {
-      return res.status(500).json({ ok: false, error: "Sertifika silinemedi" });
-    }
-    res.redirect("/admin?tab=certificates&error=Sertifika%20silinemedi!");
-  }
-};
-
-/**
- * Liderlik & Topluluk Güncelleme
- */
-exports.updateLeadership = async (req, res) => {
-  try {
-    const siteData = await dataService.getSiteData();
-    const body = req.body;
-
-    const rawParagraphs = String(body.descriptionParagraphs || "")
-      .split("\n")
-      .map((p) => p.trim())
-      .filter(Boolean);
-
-    // İstatistikler
-    const stats = [];
-    if (body.stat_number && Array.isArray(body.stat_number)) {
-      for (let i = 0; i < body.stat_number.length; i++) {
-        if (body.stat_title[i] || body.stat_number[i]) {
-          stats.push({
-            id: `stat-${i + 1}`,
-            number: body.stat_number[i] || "",
-            title: body.stat_title[i] || "",
-            description: body.stat_desc[i] || "",
-            isHighlighted: body.stat_highlight && body.stat_highlight.includes(String(i)),
-          });
-        }
-      }
-    }
-
-    // Temel İlkeler / Sütunlar
-    const pillars = [];
-    if (body.pillar_title && Array.isArray(body.pillar_title)) {
-      for (let i = 0; i < body.pillar_title.length; i++) {
-        if (body.pillar_title[i]) {
-          pillars.push({
-            id: `pillar-${i + 1}`,
-            title: body.pillar_title[i] || "",
-            description: body.pillar_desc[i] || "",
-          });
-        }
-      }
-    }
-
-    const newLeadership = {
-      ...siteData.leadership,
-      clubName: body.clubName || siteData.leadership.clubName,
-      roleTitle: body.roleTitle || siteData.leadership.roleTitle,
-      subtitle: body.subtitle || siteData.leadership.subtitle,
-      instagramUrl: body.instagramUrl || "",
-      linkedinUrl: body.linkedinUrl || "",
-      descriptionParagraphs: rawParagraphs.length > 0 ? rawParagraphs : siteData.leadership.descriptionParagraphs,
-      stats: stats.length > 0 ? stats : siteData.leadership.stats,
-      pillars: pillars.length > 0 ? pillars : siteData.leadership.pillars,
-    };
-
-    await dataService.updateSection("leadership", newLeadership);
-    res.redirect("/admin?tab=leadership&success=Liderlik%20sayfas%C4%B1%20g%C3%BCncellendi!");
-  } catch (error) {
-    console.error("Liderlik güncelleme hatası:", error);
-    res.redirect("/admin?tab=leadership&error=Liderlik%20bilgileri%20g%C3%BCncellenemedi!");
+    console.error("Görsel silme hatası:", error);
+    res.status(500).json({ ok: false, error: "Silinemedi" });
   }
 };
 

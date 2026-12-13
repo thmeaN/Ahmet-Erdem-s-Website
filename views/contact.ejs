@@ -7,55 +7,55 @@
   <%- include('partials/navbar') %>
 
   <main class="poster">
-    <section class="contact-band">
+    <section class="contact-band" style="<%= paint(site.colors.contact) %>" <%- ed('site.colors.contact') %>>
       <div class="wrap contact-split">
         <div>
-          <h1>Bana yaz</h1>
-          <p class="head-lead">Proje, staj, kulüp ya da sadece tanışmak için yazabilirsin.</p>
-          <p><i class="bi bi-geo-alt-fill"></i> <%= profile.location %>, Türkiye</p>
-          <div class="intro-buttons"><%- include('partials/socialButtons', { socials: profile.socials, mail: false }) %></div>
+          <h1 <%- ed('site.contact.title') %>><%= site.contact.title %></h1>
+          <p class="head-lead" <%- ed('site.contact.lead') %>><%= site.contact.lead %></p>
+          <p <%- ed('site.contact.locationText') %>><i class="bi bi-geo-alt-fill"></i> <%= site.contact.locationText %></p>
+          <div class="intro-buttons"><%- include('partials/socialButtons', { list: profile.socials, mail: false, base: 'profile.socials' }) %></div>
         </div>
         <div class="form-box">
-          <h2>Mesaj gönder</h2>
-          <p>Sana yazdığın e-posta adresinden dönerim.</p>
+          <h2 <%- ed('site.contact.formTitle') %>><%= site.contact.formTitle %></h2>
+          <p <%- ed('site.contact.formIntro') %>><%= site.contact.formIntro %></p>
         <form id="contactForm" class="contact-form-styled">
           <div id="formMessage" style="display: none; padding: 14px; margin-bottom: 16px; border-radius: 10px; font-weight: 600;"></div>
           
-          <div class="form-group">
-            <label for="name">Adınız Soyadınız *</label>
+          <div class="form-group" <%- ed('site.contact.nameLabel,site.contact.namePlaceholder') %>>
+            <label for="name"><%= site.contact.nameLabel %></label>
             <input
               type="text"
               id="name"
               name="name"
-              placeholder="Örn: Ahmet Erdem"
+              placeholder="<%= site.contact.namePlaceholder %>"
               required
             />
           </div>
 
-          <div class="form-group">
-            <label for="email">E-posta Adresiniz *</label>
+          <div class="form-group" <%- ed('site.contact.emailLabel,site.contact.emailPlaceholder') %>>
+            <label for="email"><%= site.contact.emailLabel %></label>
             <input
               type="email"
               id="email"
               name="email"
-              placeholder="mail@ornek.com"
+              placeholder="<%= site.contact.emailPlaceholder %>"
               required
             />
           </div>
 
-          <div class="form-group">
-            <label for="message">Mesajınız *</label>
+          <div class="form-group" <%- ed('site.contact.messageLabel,site.contact.messagePlaceholder') %>>
+            <label for="message"><%= site.contact.messageLabel %></label>
             <textarea
               id="message"
               name="message"
               rows="5"
-              placeholder="Mesajınızı, proje fikrinizi veya teklifinizi buraya yazabilirsiniz..."
+              placeholder="<%= site.contact.messagePlaceholder %>"
               required
             ></textarea>
           </div>
 
-          <button type="submit" class="contact-btn-submit" id="submitBtn">
-            <span>Mesajı Gönder</span> <i class="bi bi-send-fill"></i>
+          <button type="submit" class="contact-btn-submit" id="submitBtn" <%- ed('site.contact.submitLabel,site.contact.sendingLabel,site.contact.sentLabel,site.contact.successText') %>>
+            <span><%= site.contact.submitLabel %></span> <i class="bi bi-send-fill"></i>
           </button>
         </form>
         </div>
@@ -66,6 +66,12 @@
   <%- include('partials/footer') %>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
+      const T = <%- JSON.stringify(site.contact).replace(/</g, '\\u003c') %>;
+      const buttonHtml = (label, icon) => {
+        const span = document.createElement('span');
+        span.textContent = label;
+        return span.outerHTML + ' <i class="bi ' + icon + '"></i>';
+      };
       const contactForm = document.getElementById('contactForm');
       
       if (contactForm) {
@@ -79,7 +85,7 @@
           const submitBtn = document.getElementById('submitBtn');
           
           submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span>Gönderiliyor...</span> <i class="bi bi-arrow-repeat spin"></i>';
+          submitBtn.innerHTML = buttonHtml(T.sendingLabel, 'bi-arrow-repeat spin');
           formMessage.style.display = 'none';
           
           try {
@@ -98,15 +104,15 @@
               formMessage.style.backgroundColor = 'rgba(74, 222, 128, 0.2)';
               formMessage.style.color = '#a7f3d0';
               formMessage.style.border = '1px solid rgba(74, 222, 128, 0.4)';
-              formMessage.textContent = 'Mesajınız başarıyla iletildi! En kısa sürede dönüş yapacağım.';
+              formMessage.textContent = T.successText;
               formMessage.style.display = 'block';
               
               contactForm.reset();
-              submitBtn.innerHTML = '<span>Mesaj Gönderildi!</span> <i class="bi bi-check-circle-fill"></i>';
+              submitBtn.innerHTML = buttonHtml(T.sentLabel, 'bi-check-circle-fill');
               
               setTimeout(() => {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Mesajı Gönder</span> <i class="bi bi-send-fill"></i>';
+                submitBtn.innerHTML = buttonHtml(T.submitLabel, 'bi-send-fill');
               }, 4000);
             } else {
               formMessage.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
@@ -115,7 +121,7 @@
               formMessage.textContent = 'Hata: ' + (data.error || data.errors?.[0] || 'Bilinmeyen hata');
               formMessage.style.display = 'block';
               submitBtn.disabled = false;
-              submitBtn.innerHTML = '<span>Mesajı Gönder</span> <i class="bi bi-send-fill"></i>';
+              submitBtn.innerHTML = buttonHtml(T.submitLabel, 'bi-send-fill');
             }
           } catch (error) {
             formMessage.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
@@ -124,7 +130,7 @@
             formMessage.textContent = 'Ağ hatası oluştu. Lütfen daha sonra tekrar deneyiniz.';
             formMessage.style.display = 'block';
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>Mesajı Gönder</span> <i class="bi bi-send-fill"></i>';
+            submitBtn.innerHTML = buttonHtml(T.submitLabel, 'bi-send-fill');
           }
         });
       }

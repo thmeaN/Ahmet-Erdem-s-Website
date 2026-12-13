@@ -7,52 +7,52 @@
   <%- include('partials/navbar') %>
 
   <main class="poster">
-    <section class="intro" id="ben">
+    <section class="intro <%= site.home.waves ? 'has-waves' : '' %>" id="ben" style="<%= paint(site.colors.intro) %>" <%- ed('site.colors.intro,site.home.waves') %>>
       <div class="intro-inner">
         <div class="intro-text">
-          <p class="intro-meta">Bilgisayar Mühendisliği · <%= profile.location %></p>
-          <h1><%= profile.name %></h1>
-          <% (about.bioParagraphs || []).forEach(p => { %><p><%- p %></p><% }); %>
+          <p class="intro-meta" <%- ed('profile.statusBadge,profile.location') %>><%= [profile.statusBadge, profile.location].filter(Boolean).join(' · ') %></p>
+          <h1 <%- ed('profile.name') %>><%= profile.name %></h1>
+          <p class="intro-lead" <%- ed('profile.bioLead') %>><%- profile.bioLead %></p>
 
           <div class="intro-buttons">
-            <%- include('partials/socialButtons', { socials: profile.socials, mail: true }) %>
+            <%- include('partials/socialButtons', { list: profile.socials, mail: true, base: 'profile.socials' }) %>
           </div>
-        </div>
-
-        <figure class="intro-photo">
-          <img src="<%= profile.avatar || '/Pictures/fotograf.jpg' %>" alt="<%= profile.name %>" />
-          <figcaption><%= 'Bilecik Şeyh Edebali Üniversitesi' %></figcaption>
-        </figure>
 
         <div class="intro-skills">
-          <% (about.skillCategories || []).forEach(cat => { %>
-            <div>
+          <% (about.skillCategories || []).forEach((cat, i) => { %>
+            <div <%- it('about.skillCategories.' + i) %>>
               <h3><%= cat.title %></h3>
               <p><%= (cat.tags || []).join(', ') %></p>
             </div>
           <% }); %>
-          <a href="/hakkimda#sertifikalar">Sertifikalarım <i class="bi bi-arrow-right"></i></a>
+          <% if (site.home.certificatesLink && certificates.length) { %><a href="/hakkimda#sertifikalar" <%- ed('site.home.certificatesLink') %>><%= site.home.certificatesLink %> <i class="bi bi-arrow-right"></i></a><% } %>
+        </div>
         </div>
       </div>
+      <figure class="intro-photo" <%- ed('profile.avatar') %>>
+        <% if (profile.avatar) { %><img src="<%= profile.avatar %>" alt="<%= profile.name %>" /><% } %>
+      </figure>
     </section>
 
-    <nav class="jump" aria-label="Projelere atla">
-      <span>Projelerim</span>
-      <% projects.forEach(project => { %>
-        <a href="#<%= project.id %>"><%= project.name %></a>
-      <% }); %>
-    </nav>
+    <% if (projects.length) { %>
+      <nav class="jump" aria-label="Projelere atla">
+        <span <%- ed('site.home.projectsTitle') %>><%= site.home.projectsTitle %></span>
+        <% projects.forEach(project => { %>
+          <a href="#<%= project.id %>"><%= project.name %></a>
+        <% }); %>
+      </nav>
+    <% } %>
 
-    <% projects.forEach(project => { %>
-      <section class="chapter" id="<%= project.id %>" data-project="<%= project.id %>">
+    <% projects.forEach((project, i) => { %>
+      <section <%- it('projects.' + i) %> class="chapter" id="<%= project.id %>" style="<%= paint(project.color) %>">
         <div class="chapter-inner">
           <div class="chapter-text">
             <p class="chapter-meta"><%= [project.status, project.featuredBadge].filter(Boolean).join(' · ') %></p>
             <h2><%= project.name %></h2>
             <p class="chapter-tagline"><%= project.tagline %></p>
             <p><%= project.problemSolution %></p>
-            <% if (project.role) { %><p><b>Rolüm:</b> <%= project.role %></p><% } %>
-            <a class="chapter-link" href="/projelerim/<%= encodeURIComponent(project.id) %>">Ayrıntılar <i class="bi bi-arrow-right"></i></a>
+            <% if (project.role) { %><p><b><%= site.detail.roleLabel %>:</b> <%= project.role %></p><% } %>
+            <a <%- ed('site.home.detailsLabel') %> class="chapter-link" href="/projelerim/<%= encodeURIComponent(project.id) %>"><%= site.home.detailsLabel %> <i class="bi bi-arrow-right"></i></a>
           </div>
           <%- include('partials/projectVisual', { project }) %>
         </div>

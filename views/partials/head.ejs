@@ -1,9 +1,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Ahmet Erdem Öztürk' %></title>
+<title><%= typeof pageTitle !== 'undefined' ? pageTitle : profile.name %></title>
 <link
   rel="icon"
-  href="/Pictures/Logom%20Arka%20Plan%20Beyaz.png"
+  href="<%= site.brand.favicon %>"
   type="image/png"
 />
 <link
@@ -21,6 +21,7 @@
   rel="stylesheet"
 />
 <link rel="stylesheet" href="/css/style.css" />
+<style id="theme-vars">:root { --teal: <%= site.colors.intro %>; --coral: <%= site.colors.band %>; --accent: <%= site.colors.accent %>; --on-accent: <%= onColor(site.colors.accent) %>; } [data-theme="dark"] { --accent: <%= site.colors.accentDark %>; --on-accent: <%= onColor(site.colors.accentDark) %>; }</style>
 <script>
   (function () {
     try {
@@ -33,4 +34,4 @@
     } catch (e) {}
   })();
 </script>
-<script src="/js/motion.js" defer></script>
+<% if (!editing) { %><script src="/js/motion.js" defer></script><% } %>

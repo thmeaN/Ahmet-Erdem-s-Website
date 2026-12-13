@@ -1,3 +1,5 @@
 node_modules/
 .env
 data/contacts.jsonl
+data/siteData.yedek.json
+data/siteData.json.tmp

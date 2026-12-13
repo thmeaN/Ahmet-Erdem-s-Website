@@ -44,7 +44,7 @@ exports.getContactPage = async (req, res) => {
   try {
     const { profile } = await dataService.getSiteData();
     res.render("contact", {
-      pageTitle: `İletişim | ${profile.name}`,
+      pageTitle: `${res.locals.site.contact.title} | ${profile.name}`,
       activePage: "contact",
       profile,
     });

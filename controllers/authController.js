@@ -22,7 +22,7 @@ exports.submitLogin = (req, res) => {
 
   if (isMatch) {
     req.session.isAdmin = true;
-    return res.redirect("/admin");
+    return res.redirect("/admin/editor");
   }
 
   res.redirect("/login?error=Yanlis%20sifre");

@@ -8,6 +8,9 @@ const projectsController = require("../controllers/projectsController");
 const contactController = require("../controllers/contactController");
 const authController = require("../controllers/authController");
 const adminController = require("../controllers/adminController");
+const siteLocals = require("../services/siteLocals");
+const preview = require("../services/preview");
+const editorController = require("../controllers/editorController");
 
 // Admin middleware - Admin panelini koruma
 const requireAdmin = (req, res, next) => {
@@ -16,6 +19,10 @@ const requireAdmin = (req, res, next) => {
   }
   res.redirect("/login");
 };
+
+// Menü, alt bilgi ve renkler her sayfada kullanılır
+router.use(preview.middleware);
+router.use(siteLocals);
 
 // Sayfa Rotaları
 router.get("/", homeController.getHomePage);
@@ -37,28 +44,18 @@ router.post("/login", authController.submitLogin);
 router.get("/logout", authController.logout);
 
 // Admin Rotaları (Korumalı)
-router.get("/admin", requireAdmin, adminController.getAdminDashboard);
+// /admin görsel düzenleyiciyi açar; form paneli sekme adresleriyle (/admin?tab=...) gelir
+router.get("/admin", requireAdmin, (req, res, next) =>
+  req.query.tab ? adminController.getAdminDashboard(req, res, next) : res.redirect("/admin/editor"),
+);
 
-// Profil & Ana Sayfa
-router.post("/admin/profile", requireAdmin, adminController.updateProfile);
+// Görsel düzenleyici
+router.get("/admin/editor", requireAdmin, editorController.page);
+router.post("/admin/editor/preview", requireAdmin, editorController.preview);
+router.post("/admin/editor/save", requireAdmin, editorController.save);
 
-// Hakkımda
-router.post("/admin/about", requireAdmin, adminController.updateAbout);
-
-// Projeler CRUD
-router.post("/admin/projects/add", requireAdmin, adminController.addProject);
-router.post("/admin/projects/edit/:id", requireAdmin, adminController.updateProject);
-router.post("/admin/projects/delete/:id", requireAdmin, adminController.deleteProject);
-router.delete("/admin/projects/:id", requireAdmin, adminController.deleteProject);
-
-// Sertifikalar CRUD
-router.post("/admin/certificates/add", requireAdmin, adminController.addCertificate);
-router.post("/admin/certificates/edit/:id", requireAdmin, adminController.updateCertificate);
-router.post("/admin/certificates/delete/:id", requireAdmin, adminController.deleteCertificate);
-router.delete("/admin/certificates/:id", requireAdmin, adminController.deleteCertificate);
-
-// Liderlik & A.T.A.K.
-router.post("/admin/leadership", requireAdmin, adminController.updateLeadership);
+// İçerik (bütün sekmeler)
+router.post("/admin/content/:section", requireAdmin, adminController.saveSection);
 
 // Medya / Dosya Yükleme
 router.post(
@@ -67,6 +64,8 @@ router.post(
   adminController.uploadMiddleware,
   adminController.uploadMedia,
 );
+
+router.delete("/admin/media/:name", requireAdmin, adminController.deleteMedia);
 
 // Mesaj Silme
 router.delete("/admin/messages/:id", requireAdmin, adminController.deleteMessage);

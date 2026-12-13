@@ -4,7 +4,7 @@ exports.getProjectsPage = async (req, res) => {
   try {
     const siteData = await dataService.getSiteData();
     res.render("projects", {
-      pageTitle: `Projelerim | ${siteData.profile.name}`,
+      pageTitle: `${siteData.site.projectsPage.title} | ${siteData.profile.name}`,
       activePage: "projects",
       projects: siteData.projects || [],
     });
@@ -25,6 +25,7 @@ exports.getProjectDetail = async (req, res) => {
       pageTitle: `${project.name} | ${siteData.profile.name}`,
       activePage: "projects",
       project,
+      index,
       next: all.length > 1 ? all[(index + 1) % all.length] : null,
     });
   } catch (error) {

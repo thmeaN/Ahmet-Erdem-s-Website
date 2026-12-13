@@ -9,17 +9,17 @@
   <main class="poster">
     <header class="head-plain">
       <div class="wrap">
-        <h1>Projelerim</h1>
-        <p>Şu an uğraştıklarım ve daha önce yaptıklarım.</p>
+        <h1 <%- ed('site.projectsPage.title') %>><%= site.projectsPage.title %></h1>
+        <p <%- ed('site.projectsPage.subtitle') %>><%= site.projectsPage.subtitle %></p>
       </div>
     </header>
 
     <% if (!projects || projects.length === 0) { %>
-      <div class="wrap section"><p>Henüz proje eklenmedi.</p></div>
+      <div class="wrap section"><p><%= site.projectsPage.emptyText %></p></div>
     <% } else { %>
       <ol class="rows">
-        <% projects.forEach(project => { %>
-          <li data-project="<%= project.id %>">
+        <% projects.forEach((project, i) => { %>
+          <li style="<%= paint(project.color) %>" <%- it('projects.' + i) %>>
             <a class="row wrap" href="/projelerim/<%= encodeURIComponent(project.id) %>">
               <div class="row-text">
                 <p class="chapter-meta"><%= [project.status, project.featuredBadge].filter(Boolean).join(' · ') %></p>
