@@ -26,6 +26,10 @@ const getTransport = () => {
     port,
     secure,
     auth: { user, pass },
+    // Sunucuya ulaşılamazsa form dakikalarca "Gönderiliyor"da kalmasın
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
 
   return cachedTransport;

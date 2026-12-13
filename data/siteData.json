@@ -318,6 +318,22 @@
       "description": "Yapay zeka (AI), bulut bilişim (Cloud Computing), blokzincir ve nesnelerin interneti (IoT) gibi yükselen teknolojilerin mimarisi ve iş dünyasındaki pratik kullanım senaryoları.",
       "imageUrl": "/Pictures/sertifika3.jpg",
       "verifyUrl": "https://www.credly.com/badges/49b500e7-6953-4796-9da1-30efd4553194/public_url"
+    },
+    {
+      "id": "cert-embeddings-ibm",
+      "title": "Build Smarter AI with Embeddings",
+      "issuer": "IBM SkillsBuild",
+      "description": "Vektör gömmelerinin (vector embeddings) yapay zekâdaki rolü, metin ve görsel gömmelerin üretilmesi, uygun modellerin seçimi ve optimizasyon teknikleri ile Google Colab üzerinde gömme tabanlı arama sistemleri geliştirme yetkinliklerini kapsayan eğitim.",
+      "imageUrl": "/Pictures/sertifika4.png",
+      "verifyUrl": ""
+    },
+    {
+      "id": "cert-agentic-ai-ibm",
+      "title": "Make Agentic AI Work for You",
+      "issuer": "IBM SkillsBuild",
+      "description": "Yapay zekâ ajanları (AI agents), bilgi getirimiyle desteklenen üretim (RAG) ve çoklu ajan sistemleri (multi-agent systems) kavramlarını; insan kaynakları sanal asistanını RAG ile geliştirme ve satın alma süreçlerini otomatikleştirme gibi simülasyon tabanlı senaryolarla ele alan eğitim.",
+      "imageUrl": "/Pictures/sertifika5.png",
+      "verifyUrl": ""
     }
   ],
   "leadership": {
