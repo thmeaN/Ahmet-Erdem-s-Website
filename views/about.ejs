@@ -58,7 +58,7 @@
           <div class="certs">
             <% certificates.forEach((cert, i) => { %>
               <article id="<%= cert.id %>" <%- it('certificates.' + i) %>>
-                <% if (cert.imageUrl) { %><img src="<%= cert.imageUrl %>" alt="<%= cert.title %>" /><% } else { %><span></span><% } %>
+                <% if (cert.imageUrl) { %><img src="<%= cert.imageUrl %>" alt="<%= cert.title %> sertifikası" loading="lazy" /><% } else { %><span></span><% } %>
                 <div>
                   <p class="chapter-meta"><%= cert.issuer %></p>
                   <h3><%= cert.title %></h3>

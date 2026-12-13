@@ -194,7 +194,7 @@ a.pill-main { background: #111827; color: #fff !important; }
 .story { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
 .band .story h2 { margin: 0; }
 .story p:first-child { margin-top: 0; }
-.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px; }
 .duo p { font-size: 1.3rem; margin: 0; }
 .skill-row { display: grid; grid-template-columns: 340px 1fr; gap: 48px; padding: 22px 0; border-top: 1px solid var(--border); }
 .skill-row h3 { margin: 0; font-size: 1.5rem; }
@@ -208,7 +208,7 @@ a.pill-main { background: #111827; color: #fff !important; }
 #sertifikalar { scroll-margin-top: 64px; }
 .closing { text-align: center; }
 .closing .intro-buttons { justify-content: center; }
-.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px; }
 .numbers strong { display: block; font-family: "Saira Semi Condensed", sans-serif; font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1.05; color: var(--accent); }
 .numbers h3 { font-size: 1.4rem; margin-bottom: 6px; }
 .numbers p { margin: 0; }
@@ -309,3 +309,11 @@ a.pill-main { background: #111827; color: #fff !important; }
 .head:hover .head-art .art * { animation-play-state: running !important; }
 @media (max-width: 850px) { .head-art { display: none; } }
 .head-split > div > p:not(.chapter-meta) { font-size: 1.35rem; }
+
+/* Telefonda dokunma alanları en az parmak boyunda olsun */
+@media (pointer: coarse), (max-width: 700px) {
+  .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .footer-links { gap: 4px; justify-content: center; }
+  .jump a { padding: 8px 0; }
+  .back-link { padding: 8px 0; margin-bottom: 12px; }
+}

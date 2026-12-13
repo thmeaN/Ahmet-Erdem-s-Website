@@ -20,7 +20,7 @@ exports.getProjectDetail = async (req, res) => {
     const all = siteData.projects || [];
     const index = all.findIndex((p) => p.id === req.params.id);
     const project = all[index];
-    if (!project) return res.status(404).send("Sayfa bulunamadı - 404");
+    if (!project) return res.status(404).render("404", { pageTitle: "Sayfa bulunamadı" });
     res.render("project", {
       pageTitle: `${project.name} | ${siteData.profile.name}`,
       activePage: "projects",

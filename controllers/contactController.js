@@ -59,12 +59,14 @@ exports.getContactPage = async (req, res) => {
 };
 
 exports.submitContactForm = async (req, res) => {
-  const name = String(req.body.name || "").trim();
-  const email = String(req.body.email || "").trim();
-  const message = String(req.body.message || "").trim();
+  const name = String(req.body?.name || "").trim();
+  const email = String(req.body?.email || "").trim();
+  const message = String(req.body?.message || "").trim();
 
   const errors = [];
   if (!name) errors.push("İsim zorunludur.");
+  if (name.length > 100) errors.push("İsim 100 karakteri aşmamalıdır.");
+  if (email.length > 200) errors.push("E-posta 200 karakteri aşmamalıdır.");
   if (!email) errors.push("E-posta zorunludur.");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.push("Geçerli bir e-posta giriniz.");

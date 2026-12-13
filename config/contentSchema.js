@@ -26,6 +26,8 @@ module.exports = [
       f("site.brand.logo", "Logo", "image"),
       f("site.brand.logoDark", "Logo (koyu tema, boşsa üstteki kullanılır)", "image"),
       f("site.brand.favicon", "Sekme simgesi", "image"),
+      f("site.seo.description", "Google'da görünen site açıklaması (boşsa tanıtım yazısı kullanılır)", "textarea"),
+      f("site.seo.shareImage", "Bağlantı paylaşılınca çıkan görsel (boşsa hazır kart)", "image"),
       f("site.nav", "Menü", "list", { titleKey: "label", item: [f("label", "Yazı"), f("url", "Adres (örn. /hakkimda)", "url")] }),
       f("site.footer.text", "Alt bilgi yazısı ({yil} güncel yıla dönüşür)"),
       f("site.colors.intro", "Giriş rengi", "color"),

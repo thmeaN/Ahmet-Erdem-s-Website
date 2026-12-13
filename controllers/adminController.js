@@ -3,6 +3,7 @@ const fs = require("fs/promises");
 const { randomUUID } = require("crypto");
 const multer = require("multer");
 const dataService = require("../services/dataService");
+const github = require("../services/github");
 const schema = require("../config/contentSchema");
 const { applySection, InvalidField } = require("../services/contentService");
 
@@ -142,6 +143,7 @@ exports.saveSection = async (req, res) => {
     if (error instanceof InvalidField) {
       return res.status(400).json({ ok: false, error: error.message });
     }
+    if (error instanceof github.SaveError) return res.status(502).json({ ok: false, error: error.message });
     console.error("İçerik kaydetme hatası:", error);
     res.status(500).json({ ok: false, error: "Kaydedilemedi" });
   }
@@ -155,11 +157,12 @@ exports.deleteMedia = async (req, res) => {
     if (data.includes(`/uploads/${name}`)) {
       return res.status(409).json({ ok: false, error: "Bu görsel sitede kullanılıyor; önce ilgili alandan kaldır." });
     }
+    if (github.enabled()) await github.remove(`public/uploads/${name}`, { message: `Panelden görsel silindi: ${name}` });
     await fs.unlink(path.join(UPLOAD_DIR, name));
     res.json({ ok: true });
   } catch (error) {
     console.error("Görsel silme hatası:", error);
-    res.status(500).json({ ok: false, error: "Silinemedi" });
+    res.status(500).json({ ok: false, error: error instanceof github.SaveError ? error.message : "Silinemedi" });
   }
 };
 
@@ -172,6 +175,19 @@ exports.uploadMedia = async (req, res) => {
       return res.redirect("/admin?tab=media&error=Dosya%20se%C3%A7ilmedi!");
     }
     const publicUrl = `/uploads/${req.file.filename}`;
+    if (github.enabled()) {
+      try {
+        // Yayını içerik "Kaydet"e basılınca tetikler; yükleme tek başına yayınlatmaz
+        await github.put(`public${publicUrl}`, await fs.readFile(req.file.path), {
+          message: `Panelden görsel yüklendi: ${req.file.filename}`,
+          deploy: false,
+        });
+      } catch (error) {
+        await fs.unlink(req.file.path).catch(() => {});
+        if (req.accepts(["html", "json"]) === "json") return res.status(502).json({ ok: false, error: error.message });
+        return res.redirect(`/admin?tab=media&error=${encodeURIComponent(error.message)}`);
+      }
+    }
     if (req.accepts(["html", "json"]) === "json") {
       return res.status(200).json({ ok: true, url: publicUrl });
     }

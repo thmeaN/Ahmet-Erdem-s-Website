@@ -71,7 +71,7 @@ window.createFields = () => {
         input.value = data.url;
         changed(input);
       } catch (e) {
-        alert("Görsel yüklenemedi (yalnız resim dosyası, en çok 10 MB).");
+        alert(`Görsel yüklenemedi: ${e.message || "yalnız resim dosyası, en çok 10 MB"}`);
       }
       upload.disabled = false;
       file.value = "";

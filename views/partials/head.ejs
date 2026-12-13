@@ -1,6 +1,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title><%= typeof pageTitle !== 'undefined' ? pageTitle : profile.name %></title>
+<% if (typeof meta !== 'undefined') { %>
+<meta name="description" content="<%= meta.description %>" />
+<% if (meta.index && !editing) { %><link rel="canonical" href="<%= meta.url %>" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:site_name" content="<%= meta.siteName %>" />
+<meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle : profile.name %>" />
+<meta property="og:description" content="<%= meta.description %>" />
+<meta property="og:url" content="<%= meta.url %>" />
+<meta property="og:image" content="<%= meta.image %>" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json"><%- meta.jsonLd %></script><% } else { %><meta name="robots" content="noindex" /><% } %>
+<% } %>
+<link rel="apple-touch-icon" href="<%= site.brand.favicon %>" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link
   rel="icon"
   href="<%= site.brand.favicon %>"

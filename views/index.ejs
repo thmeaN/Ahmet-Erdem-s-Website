@@ -31,7 +31,7 @@
         </div>
       </div>
       <figure class="intro-photo" <%- ed('profile.avatar') %>>
-        <% if (profile.avatar) { %><img src="<%= profile.avatar %>" alt="<%= profile.name %>" /><% } %>
+        <% if (profile.avatar) { %><img src="<%= profile.avatar %>" alt="<%= profile.name %>" fetchpriority="high" /><% } %>
       </figure>
     </section>
 

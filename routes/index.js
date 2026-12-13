@@ -11,6 +11,26 @@ const adminController = require("../controllers/adminController");
 const siteLocals = require("../services/siteLocals");
 const preview = require("../services/preview");
 const editorController = require("../controllers/editorController");
+const dataService = require("../services/dataService");
+const seo = require("../services/seo");
+const { rateLimit } = require("../middleware/security");
+
+const contactLimit = rateLimit({
+  max: 5,
+  windowMs: 60 * 60 * 1000,
+  onLimit: (req, res) => {
+    const error = "Çok fazla istek gönderdiniz. Lütfen 1 saat sonra tekrar deneyin.";
+    if (req.accepts(["html", "json"]) === "json") return res.status(429).json({ ok: false, error });
+    res.status(429).send(error);
+  },
+});
+
+const loginLimit = rateLimit({
+  max: 5,
+  windowMs: 15 * 60 * 1000,
+  onLimit: (req, res) =>
+    res.redirect("/login?error=Cok%20fazla%20deneme%20yaptiniz.%20Lutfen%2015%20dakika%20bekleyin."),
+});
 
 // Admin middleware - Admin panelini koruma
 const requireAdmin = (req, res, next) => {
@@ -24,6 +44,11 @@ const requireAdmin = (req, res, next) => {
 router.use(preview.middleware);
 router.use(siteLocals);
 
+// Arama motorları ve yapay zeka araçları için
+router.get("/robots.txt", (req, res) => res.type("text/plain").send(seo.robots(req)));
+router.get("/sitemap.xml", async (req, res) => res.type("application/xml").send(seo.sitemap(req, await dataService.getSiteData())));
+router.get("/llms.txt", async (req, res) => res.type("text/plain").send(seo.llms(req, await dataService.getSiteData())));
+
 // Sayfa Rotaları
 router.get("/", homeController.getHomePage);
 router.get("/hakkimda", aboutController.getAboutPage);
@@ -35,12 +60,12 @@ router.get("/projelerim/:id", projectsController.getProjectDetail);
 
 // İletişim Rotaları
 router.get("/iletisim", contactController.getContactPage);
-router.post("/contact", contactController.submitContactForm);
-router.post("/iletisim", contactController.submitContactForm);
+router.post("/contact", contactLimit, contactController.submitContactForm);
+router.post("/iletisim", contactLimit, contactController.submitContactForm);
 
 // Auth Rotaları
 router.get("/login", authController.getLoginPage);
-router.post("/login", authController.submitLogin);
+router.post("/login", loginLimit, authController.submitLogin);
 router.get("/logout", authController.logout);
 
 // Admin Rotaları (Korumalı)
@@ -69,5 +94,8 @@ router.delete("/admin/media/:name", requireAdmin, adminController.deleteMedia);
 
 // Mesaj Silme
 router.delete("/admin/messages/:id", requireAdmin, adminController.deleteMessage);
+
+// Hiçbir rotaya uymayan adresler
+router.use((req, res) => res.status(404).render("404", { pageTitle: "Sayfa bulunamadı" }));
 
 module.exports = router;

@@ -4,6 +4,7 @@ const dataService = require("../services/dataService");
 const schema = require("../config/contentSchema");
 const { applySection, InvalidField } = require("../services/contentService");
 const { drafts } = require("../services/preview");
+const { SaveError } = require("../services/github");
 
 // Taslağın tamamını alan tanımından geçirir (tanımda olmayan hiçbir şey alınmaz)
 const cleanDraft = async (body) => {
@@ -27,6 +28,7 @@ const handle = (action) => async (req, res) => {
     res.json({ ok: true });
   } catch (error) {
     if (error instanceof InvalidField) return res.status(400).json({ ok: false, error: error.message });
+    if (error instanceof SaveError) return res.status(502).json({ ok: false, error: error.message });
     console.error("Düzenleyici hatası:", error);
     res.status(500).json({ ok: false, error: "İşlem yapılamadı" });
   }

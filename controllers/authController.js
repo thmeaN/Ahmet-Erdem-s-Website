@@ -5,13 +5,13 @@ exports.getLoginPage = (req, res) => {
 };
 
 exports.submitLogin = (req, res) => {
-  const password = String(req.body.password || "").trim();
-  const correctPassword = process.env.ADMIN_PASSWORD || "admin123";
-
-  if (!process.env.ADMIN_PASSWORD) {
-    console.warn(
-      "GÜVENLİK UYARISI: ADMIN_PASSWORD ortam değişkeni ayarlanmamış, varsayılan şifre devrede!",
-    );
+  const password = String(req.body?.password || "").trim();
+  // Canlıda varsayılan şifre yoktur: ADMIN_PASSWORD ayarlı değilse kimse giremez
+  const isLive = process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
+  const correctPassword = process.env.ADMIN_PASSWORD || (isLive ? "" : "admin123");
+  if (!correctPassword) {
+    console.warn("ADMIN_PASSWORD ortam değişkeni ayarlanmamış; admin girişi kapalı.");
+    return res.redirect("/login?error=Admin%20sifresi%20ayarlanmamis");
   }
 
   const passwordBuffer = Buffer.from(password);
@@ -21,8 +21,12 @@ exports.submitLogin = (req, res) => {
     timingSafeEqual(passwordBuffer, expectedBuffer);
 
   if (isMatch) {
-    req.session.isAdmin = true;
-    return res.redirect("/admin/editor");
+    // Girişte oturum kimliği yenilenir (session fixation önlemi)
+    return req.session.regenerate((err) => {
+      if (err) return res.redirect("/login?error=Oturum%20acilamadi");
+      req.session.isAdmin = true;
+      res.redirect("/admin/editor");
+    });
   }
 
   res.redirect("/login?error=Yanlis%20sifre");
