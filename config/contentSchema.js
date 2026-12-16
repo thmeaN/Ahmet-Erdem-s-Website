@@ -2,8 +2,8 @@
 // Siteye yeni bir içerik alanı eklemek için: data/siteData.json + buraya bir satır + ilgili görünüm.
 const f = (path, label, type = "text", extra = {}) => ({ path, label, type, ...extra });
 
-const ARTS = [["none", "Çizim yok"], ["car", "Araba"], ["robot", "Robot"], ["window", "Pencere ve imleç"], ["boat", "Tekne ve balık"]];
-const HEAD_ARTS = [["none", "Çizim yok"], ["laptop", "Dizüstü ve kahve"], ["club", "Drone ve robotlar"]];
+const ARTS = [["none", "Çizim yok"], ["car", "Araba"], ["robot", "Robot"], ["window", "Sesten komuta"], ["boat", "Zamanlayıcı ve olta"]];
+const HEAD_ARTS = [["none", "Çizim yok"], ["laptop", "Dişliler"], ["club", "Takım ağı"]];
 
 const socialFields = [
   f("label", "Ad"),
