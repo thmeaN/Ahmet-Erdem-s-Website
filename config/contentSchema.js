@@ -30,7 +30,6 @@ module.exports = [
       f("site.seo.shareImage", "Bağlantı paylaşılınca çıkan görsel (boşsa hazır kart)", "image"),
       f("site.nav", "Menü", "list", { titleKey: "label", item: [f("label", "Yazı"), f("url", "Adres (örn. /hakkimda)", "url")] }),
       f("site.footer.text", "Alt bilgi yazısı ({yil} güncel yıla dönüşür)"),
-      f("site.colors.intro", "Giriş rengi", "color"),
       f("site.colors.header", "Sayfa başlığı rengi (Hakkımda)", "color"),
       f("site.colors.club", "Kulüp başlığı rengi", "color"),
       f("site.colors.band", "Vurgulu bölüm rengi", "color"),
@@ -52,10 +51,8 @@ module.exports = [
       f("profile.avatar", "Fotoğraf", "image"),
       f("profile.socials", "Sosyal medya butonları", "list", { titleKey: "label", item: socialFields }),
       f("site.home.contactButton", "İletişim butonu yazısı (boşsa gizlenir)"),
-      f("site.home.certificatesLink", "Sertifika bağlantısı yazısı (boşsa gizlenir)"),
       f("site.home.projectsTitle", "Projeler başlığı"),
       f("site.home.detailsLabel", "Proje 'ayrıntılar' yazısı"),
-      f("site.home.waves", "Dalga efekti", "bool"),
       f("site.home.pageTitle", "Tarayıcı sekmesi yazısı"),
     ],
   },
@@ -71,7 +68,7 @@ module.exports = [
       f("about.bioParagraphs", "Paragraflar (her satır bir paragraf)", "lines"),
       f("about.focusPoints", "Vurgulu kutular", "list", { titleKey: "title", item: titleDesc }),
       f("about.skillsTitle", "Yetenekler başlığı"),
-      f("about.skillCategories", "Yetenek grupları (Giriş sayfasında da görünür)", "list", {
+      f("about.skillCategories", "Yetenek grupları", "list", {
         titleKey: "title",
         item: [f("title", "Grup adı"), f("tags", "Yetenekler (her satıra bir tane)", "lines")],
       }),

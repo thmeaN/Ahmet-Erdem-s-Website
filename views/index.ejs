@@ -2,45 +2,49 @@
 <html lang="tr">
 <head>
   <%- include('partials/head') %>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
 </head>
 <body class="page-home">
   <%- include('partials/navbar') %>
 
   <main class="poster">
-    <section class="intro <%= site.home.waves ? 'has-waves' : '' %>" id="ben" style="<%= paint(site.colors.intro) %>" <%- ed('site.colors.intro,site.home.waves') %>>
-      <div class="intro-inner">
-        <div class="intro-text">
-          <p class="intro-meta" <%- ed('profile.statusBadge,profile.location') %>><%= [profile.statusBadge, profile.location].filter(Boolean).join(' · ') %></p>
-          <h1 <%- ed('profile.name') %>><%= profile.name %></h1>
-          <p class="intro-lead" <%- ed('profile.bioLead') %>><%- profile.bioLead %></p>
-
-          <div class="intro-buttons">
-            <%- include('partials/socialButtons', { list: profile.socials, mail: true, base: 'profile.socials' }) %>
-          </div>
-
-        <div class="intro-skills">
-          <% (about.skillCategories || []).forEach((cat, i) => { %>
-            <div <%- it('about.skillCategories.' + i) %>>
-              <h3><%= cat.title %></h3>
-              <p><%= (cat.tags || []).join(', ') %></p>
-            </div>
-          <% }); %>
-          <%- plus('about.skillCategories', 'Yetenek grubu') %>
-          <% if (site.home.certificatesLink && certificates.length) { %><a href="/hakkimda#sertifikalar" <%- ed('site.home.certificatesLink') %>><%= site.home.certificatesLink %> <i class="bi bi-arrow-right"></i></a><% } %>
+    <% const words = profile.name.trim().split(/\s+/); const surname = words.length > 1 ? words.pop() : ''; %>
+    <section class="intro" id="ben">
+      <div class="intro-text">
+        <div class="name-box" <%- ed('profile.name,profile.statusBadge') %>>
+          <% if (profile.statusBadge) { %><em class="det-tag"><%= profile.statusBadge.toLocaleLowerCase('tr').replace(/\s+/g, '_') %> 0.99</em><% } %>
+          <h1><%= words.join(' ') %><% if (surname) { %> <br><%= surname %><% } %></h1>
         </div>
+        <p class="intro-lead" <%- ed('profile.bioLead') %>><%- profile.bioLead %></p>
+        <div class="intro-buttons">
+          <%- include('partials/socialButtons', { list: profile.socials, mail: true, base: 'profile.socials' }) %>
         </div>
       </div>
       <figure class="intro-photo" <%- ed('profile.avatar') %>>
-        <% if (profile.avatar) { %><img src="<%= profile.avatar %>" alt="<%= profile.name %>" fetchpriority="high" /><% } %>
+        <% if (profile.avatar) { %>
+          <img src="<%= profile.avatar %>" alt="<%= profile.name %>" fetchpriority="high" />
+          <% if (profile.avatar === '/Pictures/fotograf.jpg') { /* kutular yalnız bu fotoğrafa göre ölçülü */ %>
+            <i class="det det-person" aria-hidden="true"><em><%= words.join(' ') %> 0.99</em></i>
+            <i class="det det-bridge" aria-hidden="true"><em>köprü 0.94</em></i>
+            <i class="det det-ship" aria-hidden="true"><em>gemi 0.81</em></i>
+          <% } %>
+        <% } %>
       </figure>
     </section>
 
     <% if (projects.length) { %>
       <nav class="jump" aria-label="Projelere atla">
-        <span <%- ed('site.home.projectsTitle') %>><%= site.home.projectsTitle %></span>
-        <% projects.forEach(project => { %>
-          <a href="#<%= project.id %>"><%= project.name %></a>
-        <% }); %>
+        <span class="jump-title" <%- ed('site.home.projectsTitle') %>><%= site.home.projectsTitle %></span>
+        <div class="jump-list">
+          <% projects.forEach(project => { %>
+            <a href="#<%= project.id %>">
+              <% if (project.featuredBadge) { %><em><%= project.featuredBadge %></em><% } %>
+              <b><%= project.name %></b>
+              <small><%= project.status %></small>
+              <i class="bi bi-arrow-down" aria-hidden="true"></i>
+            </a>
+          <% }); %>
+        </div>
       </nav>
     <% } %>
 
